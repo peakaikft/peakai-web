@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/consent.js" defer></script>
+<title>Hogyan válaszoljon egy gumiszerviz a Google-értékelésekre, és lehet-e ezt automatizálni jóváhagyással? | Peak AI</title>
+<meta name="description" content="Gumiszervizes értékelés-típusok és válaszminták, mit nem szabad a válaszba írni, szabályos értékeléskérés, csillagátlag-modellszámítás, és hogyan működik a jóváhagyásos automatizálás. Forrásolt adatokkal.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="canonical" href="https://peakai.hu/blog/google-ertekelesek-valaszolas-gumiszerviz/">
+<meta property="og:title" content="Hogyan válaszoljon egy gumiszerviz a Google-értékelésekre, és lehet-e ezt automatizálni jóváhagyással?">
+<meta property="og:description" content="Gumiszervizes értékelés-típusok és válaszminták, mit nem szabad a válaszba írni, szabályos értékeléskérés, csillagátlag-modellszámítás, és hogyan működik a jóváhagyásos automatizálás. Forrásolt adatokkal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://peakai.hu/blog/google-ertekelesek-valaszolas-gumiszerviz/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:site_name" content="Peak AI">
+<meta property="article:published_time" content="2026-12-02">
+<meta name="author" content="Dr. Révész Barnabás">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpolygon points='20,72 60,6 100,72' fill='%235DE8E2'/%3E%3Cpolygon points='0,72 28,32 56,72' fill='%235DE8E2' opacity='.55'/%3E%3Cpolygon points='62,72 90,38 118,72' fill='%235DE8E2' opacity='.75'/%3E%3Crect x='0' y='72' width='120' height='2' fill='%235DE8E2' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Hogyan válaszoljon egy gumiszerviz a Google-értékelésekre, és lehet-e ezt automatizálni jóváhagyással?",
+   "description": "Gumiszervizes értékelés-típusok és válaszminták, mit nem szabad a válaszba írni, szabályos értékeléskérés, csillagátlag-modellszámítás, és hogyan működik a jóváhagyásos automatizálás. Forrásolt adatokkal.",
+   "inLanguage": "hu-HU",
+   "datePublished": "2026-12-02",
+   "dateModified": "2026-12-02",
+   "image": "https://peakai.hu/assets/og/blog.png",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://peakai.hu/blog/google-ertekelesek-valaszolas-gumiszerviz/"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Dr. Révész Barnabás",
+    "jobTitle": "alapító, Peak AI",
+    "email": "barnabas@peakai.hu"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Peak AI",
+    "url": "https://peakai.hu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Peak AI",
+     "item": "https://peakai.hu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://peakai.hu/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Google-értékelések gumiszerviznek",
+     "item": "https://peakai.hu/blog/google-ertekelesek-valaszolas-gumiszerviz/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Kell-e minden Google-értékelésre válaszolni egy gumiszervizben?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Érdemes. A BrightLocal 2026-os, amerikai fogyasztói felmérésében a válaszadók 89%-a elvárja, hogy a tulajdonos válaszoljon az értékelésekre, és 80%-uk szívesebben választ olyan vállalkozást, amely minden értékelésre válaszol. A pozitívra elég egy rövid, személyes köszönet; a negatívra egy higgadt válasz, amely az egyeztetést a nyilvánosság elől telefonra vagy e-mailre viszi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mit ne írjon egy gumiszerviz az értékelésre adott válaszba?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Az ügyfél személyes adatát (rendszám, időpont, mit javítottak az autóján), akciót vagy kedvezményt, és személyeskedést. A Google súgója szerint a válaszban soha ne ossza meg az értékelő privát adatait, és ne használja a választ ajánlatokra. Biztonsági panasznál (például kerékcsavar, lassú defekt) ne vitatkozzon nyilvánosan, hanem kérje, hogy az ügyfél még aznap jelentkezzen, és nézzék meg az autót."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Szabad-e kedvezményt adni egy Google-értékelésért?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nem. A Google szabályai szerint tilos ösztönzőt — fizetést, kedvezményt, ingyenes terméket vagy szolgáltatást — kínálni értékelésért, és tilos csak az elégedett ügyfelektől szelektíven értékelést kérni. Az értékeléskérő e-mailt vagy QR-kódot minden ügyfélnek egyformán kell küldeni."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Lehet-e mesterséges intelligenciával válaszolni a Google-értékelésekre?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Igen, ha ember hagyja jóvá. A rendszer az értékelés tartalmához igazított válaszjavaslatot készít, a szerviz pedig jóváhagyja, átírja vagy elveti. A BrightLocal 2026-os felmérése szerint a válaszadók 50%-a kevésbé valószínű, hogy sablonos, általános választ adó vállalkozást választ, ezért a javaslatnak a konkrét értékelésre kell reagálnia."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mennyibe kerül a Google-értékelések kezelése a Peak AI-nál?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A PEAK Pro csomagban (299 000 Ft + áfa havonta, 2 forrásig) alapból benne van: válaszjavaslat jóváhagyással és értékeléskérés e-mailben. A PEAK AI Reception csomaghoz felárral kérhető, a PEAK Booking mellé nem kínáljuk. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, bármikor lemondható 30 napos felmondási idővel."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo logo-nav" href="/" aria-label="Peak AI">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img">
+        <g transform="translate(0,15)">
+          <polygon points="20,72 60,6 100,72" fill="#0B0E13"/>
+          <polygon points="0,72 28,32 56,72" fill="#0B0E13" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#0B0E13" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#0B0E13" opacity="0.9"/>
+        </g>
+        <text x="170" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#0B0E13">Peak</text>
+        <text x="354" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#1FAEA8"> AI</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="/#hogyan">Hogyan működik</a>
+      <a href="/#tudas">Mit tud</a>
+      <a href="/#csomagok">Csomagok</a>
+      <a href="/#kinek">Kinek</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/kalkulator/">Kalkulátor</a>
+    </div>
+    <a class="btn btn-sm" href="/#kapcsolat">Demót kérek</a>
+  </div>
+</nav>
+<article class="article">
+  <p class="breadcrumb"><a href="/">Peak AI</a> › <a href="/blog/">Blog</a> › Google-értékelések gumiszerviznek</p>
+  <h1>Hogyan válaszoljon egy gumiszerviz a Google-értékelésekre, és lehet-e ezt automatizálni jóváhagyással?</h1>
+  <p class="post-meta" style="margin:18px 0 30px">2026. december 2. · 8 perc olvasás</p>
+  <div class="answer">
+    <p class="post-meta">Rövid válasz</p>
+    <p><strong>Minden értékelésre válaszoljon, röviden és konkrétan:</strong> a dicséretre személyes köszönettel, a panaszra higgadtan, az ügyfél személyes adatai (rendszám, időpont, javítás részletei) nélkül, az egyeztetést telefonra vagy e-mailre víve. A BrightLocal 2026-os felmérésében a fogyasztók <strong>89%-a elvárja a választ</strong>, <strong>80%-uk</strong> szívesebben választ olyan vállalkozást, amely minden értékelésre reagál, de <strong>50%-ukat elriasztja a sablonos válasz</strong>. Automatizálni lehet: a rendszer az értékeléshez igazított válaszjavaslatot ír, és csak az Ön jóváhagyása után kerül ki — értékelésért viszont kedvezményt adni, vagy csak az elégedett ügyfelektől kérni, a Google szabályai szerint tilos.</p>
+  </div>
+
+  <h2>Kell-e egyáltalán válaszolni a Google-értékelésekre egy gumiszervizben?</h2>
+  <p>Igen: a válasz a következő ügyfélnek szól, aki a profilt nézi, és a kutatások szerint a válaszadás magát az értékelési képet is javítja.</p>
+  <p>Gumiszervizt a legtöbben akkor keresnek, amikor sürgős: jön az első fagy, defektes a kerék, vagy holnap indulnak hosszabb útra. Ilyenkor a térképen a legközelebbi szervizek közül választanak, és a döntés gyakran a csillagokon és az utolsó néhány értékelésen múlik. A BrightLocal 2026-os, 1002 amerikai fogyasztóval készült felmérése szerint:</p>
+  <ul>
+    <li>a válaszadók <strong>97%-a</strong> olvas értékelést, mielőtt helyi vállalkozást választ;</li>
+    <li><strong>89%</strong> elvárja, hogy a tulajdonos válaszoljon az értékelésekre;</li>
+    <li><strong>80%</strong> valószínűleg olyan vállalkozást választ, amely minden értékelésre válaszol, és <strong>42%</strong> valószínűleg nem választ olyat, amely sosem válaszol;</li>
+    <li><strong>50%</strong> kevésbé valószínű, hogy sablonos, általános válaszokat adó vállalkozást választ;</li>
+    <li><strong>19%</strong> már aznapi választ vár, <strong>81%</strong> egy héten belülit.</li>
+  </ul>
+  <p>A felmérés amerikai, de a magyar gumiszerviz-ügyfél ugyanazon a Google-térképen keres. Hogy a válasz az értékelési képre is hat, azt egy szállodai vizsgálat mutatja: Proserpio és Zervas (Marketing Science, 2017) TripAdvisor-adatokon azt találta, hogy amikor a szállodák elkezdtek válaszolni, az átlagos értékelésük <strong>0,12 csillaggal</strong> nőtt, és <strong>12%-kal több</strong> értékelést kaptak. A szerzők szerint ennek oka nem az, hogy a vendégek elégedettebbek lettek, hanem hogy az elégedetlenek ritkábban írtak megalapozatlan panaszt, amikor látták, hogy a szálloda figyel.</p>
+
+  <h2>Milyen értékelésekre számíthat egy gumiszerviz, és mit írjon rájuk?</h2>
+  <p>Néhány visszatérő helyzetre érdemes előre megírni a választ irányát, mert szezonban nincs idő minden alkalommal nulláról fogalmazni.</p>
+  <p>A gumiszervizes értékelések jellemzően ugyanazokról szólnak: gyorsaság, várakozás, ár, a munka minősége és az elérhetőség. Az alábbi táblázat nem kész szöveg, hanem a válasz iránya — a konkrét válasznak mindig az adott értékelésre kell reagálnia.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Helyzet az értékelésben</th><th>Mit írjon</th><th>Mit ne írjon</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Dicséret: gyors csere, korrekt ár</b></td><td>Rövid, személyes köszönet, a dicsért dologra utalva; meghívás a következő szezonra</td><td>Ugyanazt a mondatot minden ötcsillagos alá</td></tr>
+      <tr><td><b>Várakozás szezonban, foglalt időpont ellenére</b></td><td>Elismerés, hogy a várakozás bosszantó; mit változtatnak (pl. időpontok sűrűsége, értesítés késésről)</td><td>Magyarázkodás, hogy „mindenki ilyenkor jön”</td></tr>
+      <tr><td><b>Rezgés a csere vagy kiegyensúlyozás után</b></td><td>Kérje, hogy jöjjön vissza ellenőrzésre, adja meg a szerviz e-mail-címét</td><td>Nyilvános hibakeresés, a vezetési stílus hibáztatása</td></tr>
+      <tr><td><b>Sérülés a felnin, karc, szelep</b></td><td>Egyeztetés felajánlása személyesen vagy e-mailben</td><td>Felelősség nyilvános elismerése vagy tagadása, mielőtt megnézték</td></tr>
+      <tr><td><b>Biztonsági panasz (kerékcsavar, lassú defekt)</b></td><td>Azonnali, emberi válasz: kérje, hogy még aznap jelentkezzen, és nézzék meg az autót</td><td>Vita, automatikusan kitett válasz</td></tr>
+      <tr><td><b>„Drágább lett, mint mondták”</b></td><td>Hogyan áll össze az ár (szerelés, centírozás, szelep, tárolás), egyeztetés felajánlása</td><td>Az ügyfél számlájának tételei, összegek</td></tr>
+      <tr><td><b>„Nem veszik fel a telefont”</b></td><td>Elismerés, és hogy hol foglalhat online, vagy mikor érhetők el</td><td>„Szezonban sok a hívás” — ez a panaszt erősíti meg</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Az utolsó sor a leggyakoribb tanulság: ha több értékelés is az elérhetetlenségről szól, azt a válasz nem oldja meg, csak a telefon. Hogy egy AI telefonos asszisztens, amely a nem fogadott hívásokat átveszi és időpontot foglal, havonta mennyibe kerül, azt <a href="/blog/ai-telefonos-recepcios-mennyibe-kerul/" style="color:var(--peak-accent-deep);text-decoration:none">az AI telefonos recepciós költségéről szóló cikkünkben</a> számoltuk végig.</p>
+
+  <h2>Mit nem szabad beleírni a válaszba?</h2>
+  <p>Az ügyfél személyes adatát, akciót, és semmi olyat, ami vitának vagy felelősségvállalásnak hat, mielőtt az esetet megnézték.</p>
+  <p>A Google saját súgója szerint a válasz legyen udvarias és szakszerű, a negatív értékelésre időben érkezzen, ismerje el a hibát, ahol tényleg történt, de ne vállaljon felelősséget azért, ami a vállalkozáson kívül esik. A súgó kifejezetten kéri, hogy a válaszban <strong>soha ne ossza meg az értékelő privát adatait</strong>, ne személyeskedjen, és ne használja a választ ajánlatokra vagy akciókra. Bonyolultabb ügynél udvariasan kérje, hogy az értékelő telefonon vagy e-mailben keresse a szervizt.</p>
+  <p>Gumiszervizben ez konkrétan azt jelenti, hogy a válaszba nem kerül:</p>
+  <ul>
+    <li>a rendszám, az autó típusa, a foglalás időpontja vagy a gumihotelben tárolt garnitúra adatai;</li>
+    <li>a számla tételei vagy összege;</li>
+    <li>a kolléga teljes neve, aki a munkát végezte;</li>
+    <li>kedvezmény „kárpótlásul” — ezt személyesen lehet megbeszélni, nem nyilvánosan.</li>
+  </ul>
+  <p>A válasz a vállalkozás neveként jelenik meg, nem a kiíró személy neveként. A Google a válaszokat a tartalmi szabályai szerint ellenőrzi: ez általában legfeljebb 10 perc, de néha akár 30 nap is lehet, és ha a válasz nem felel meg, át kell írni.</p>
+
+  <h2>Mennyit számít a csillagátlag és az értékelések száma?</h2>
+  <p>Sokat: a BrightLocal 2026-os felmérésében a válaszadók 68%-a csak legalább 4 csillagos vállalkozást választ, 31%-uk csak 4,5 csillagtól.</p>
+  <p>Ugyanebben a felmérésben 47% nem választ olyan vállalkozást, amelynek 20-nál kevesebb értékelése van, és 74% a legutóbbi három hónap értékeléseit keresi. Egy gumiszervizben ez azt jelenti, hogy a tavaszi és őszi szezon értékelései jövő szezonig a profil „kirakatában” maradnak.</p>
+  <p class="note"><strong>Modellszámítás — mennyi új értékelés mozdítja el az átlagot?</strong> Feltevések: minden új értékelés 5 csillagos (a legkedvezőbb eset); az átlag a csillagok egyszerű számtani átlaga. <br>
+  1) 60 értékelés, 3,9-es átlag (234 csillag): 4,0-hoz (234 + 5x) / (60 + x) = 4,0 → <strong>6 új ötcsillagos értékelés</strong> kell. <br>
+  2) 80 értékelés, 4,1-es átlag (328 csillag): 4,5-höz (328 + 5x) / (80 + x) = 4,5 → <strong>64 új ötcsillagos értékelés</strong> kell. <br>
+  3) 40 értékelés, 4,6-os átlag (184 csillag) után egy egycsillagos: (184 + 1) / 41 ≈ <strong>4,51</strong>. Hogy újra legalább 4,6 legyen: (185 + 5x) / (41 + x) ≥ 4,6 → <strong>9 új ötcsillagos értékelés</strong>. <br>
+  A tanulság: a 4 csillag körüli határt kevés értékeléssel át lehet lépni, a 4,5 fölé jutáshoz viszont rendszeres értékeléskérés kell — egy-egy rossz értékelést csak sok jó tud ellensúlyozni.</p>
+
+  <h2>Hogyan kérjen értékelést szabályosan?</h2>
+  <p>Minden ügyféltől egyformán, linkkel vagy QR-kóddal, ellenszolgáltatás nélkül.</p>
+  <p>A Google szabályai szerint tilos ösztönzőt — fizetést, kedvezményt, ingyenes terméket vagy szolgáltatást — kínálni értékelésért, egy negatív értékelés módosításáért vagy törléséért. Tilos a negatív értékeléseket lebeszélni, és tilos <strong>szelektíven csak az elégedett ügyfelektől</strong> értékelést kérni; összeférhetetlenség miatt a jelenlegi vagy volt munkatársak értékelése sem megengedett. A Gazdasági Versenyhivatal 2026 májusában külön figyelmeztette a fogyasztókat a manipulált online értékelésekre: a túl mesterkélt nyelvre, az ismétlődő fordulatokra, az értékelések hirtelen megugrására és a csupa maximális csillagra.</p>
+  <p>Ami működik és szabályos:</p>
+  <ol>
+    <li><strong>Időzítés.</strong> Az értékeléskérő e-mail a munka után néhány órával menjen ki, amíg az élmény friss.</li>
+    <li><strong>Mindenkinek.</strong> Ugyanaz a kérés megy minden lezárt foglalás után, nem csak annak, aki a pultnál elégedettnek tűnt.</li>
+    <li><strong>Egy kattintás.</strong> A Google-profil értékelő linkje közvetlenül az e-mailben, a pultnál pedig QR-kód.</li>
+    <li><strong>Szezonban.</strong> A legtöbb ügyfél tavasszal és ősszel jön — ekkor gyűlik a legtöbb friss értékelés, amely a következő hónapokban a profilon látszik.</li>
+  </ol>
+
+  <h2>Lehet-e automatizálni a válaszadást jóváhagyással?</h2>
+  <p>Igen: a rendszer minden új értékelésre az értékelés tartalmához igazított válaszjavaslatot készít, és csak az Ön jóváhagyása után kerül ki.</p>
+  <p>Ezt építjük: új értékelés érkezik a Google-profilra, a rendszer javaslatot ír rá, a szerviz vezetője jóváhagyja, átírja vagy elveti, és csak ezután jelenik meg a válasz. A javaslat a fenti szabályok szerint készül: nem ír bele személyes adatot, nem ígér kedvezményt, és panasznál az egyeztetést kínálja fel. Automatikus közzétételre csak akkor váltunk, ha Ön kéri — a biztonsági panaszokat viszont akkor is érdemes emberre hagyni. Ugyanehhez tartozik az értékeléskérés e-mailben, amely a foglalóból minden lezárt munka után kimehet.</p>
+  <p class="note"><strong>Modellszámítás — mennyi időt visz el a válaszadás?</strong> Feltevések: szezonhónapban 40 új értékelés (szemléltető szám, nem mért adat); kézzel 4 perc egy válasz megírása, jóváhagyással 1 perc az átolvasás; a munkaidő értéke 2026-os minimálbéres munkáltatói költséggel 364 764 / 174 ≈ 2 096 Ft/óra (lásd <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">az AI és az alkalmazott recepciós költségét összevető cikkünket</a>). Kézzel 40 × 4 = 160 perc, jóváhagyással 40 × 1 = 40 perc; a különbség 2 óra, kb. <strong>4 200 Ft</strong> havonta. <br>
+  A megtakarított munkaidő tehát kicsi. Az érték abban van, hogy a válasz akkor is kimegy aznap, amikor a pultnál sor áll — a BrightLocal szerint a fogyasztók 19%-a már aznapi választ vár —, és hogy egyetlen értékelés sem marad válasz nélkül a szezon végén.</p>
+  <p>A Peak AI árlistája szerint a Google-értékelések kezelése — válaszjavaslat az Ön jóváhagyásával és értékeléskérés e-mailben — a <strong>PEAK Pro csomagban (299 000 Ft + áfa havonta, 2 forrásig) alapból benne van</strong>; a PEAK AI Reception csomaghoz (179 000 Ft + áfa havonta) felárral kérhető, a PEAK Booking mellé nem kínáljuk. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és a szolgáltatás bármikor lemondható, 30 napos felmondási idővel. A funkció általános működését, ágazattól függetlenül, <a href="/blog/google-ertekelesek-valaszolas-automatizalasa/" style="color:var(--peak-accent-deep);text-decoration:none">korábbi cikkünk</a> írja le.</p>
+
+  <h2>Gyakori kérdések</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Kell-e minden Google-értékelésre válaszolni egy gumiszervizben?</h3>
+      <p>Érdemes. A BrightLocal 2026-os, amerikai fogyasztói felmérésében a válaszadók 89%-a elvárja, hogy a tulajdonos válaszoljon az értékelésekre, és 80%-uk szívesebben választ olyan vállalkozást, amely minden értékelésre válaszol. A pozitívra elég egy rövid, személyes köszönet; a negatívra egy higgadt válasz, amely az egyeztetést a nyilvánosság elől telefonra vagy e-mailre viszi.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mit ne írjon egy gumiszerviz az értékelésre adott válaszba?</h3>
+      <p>Az ügyfél személyes adatát (rendszám, időpont, mit javítottak az autóján), akciót vagy kedvezményt, és személyeskedést. A Google súgója szerint a válaszban soha ne ossza meg az értékelő privát adatait, és ne használja a választ ajánlatokra. Biztonsági panasznál (például kerékcsavar, lassú defekt) ne vitatkozzon nyilvánosan, hanem kérje, hogy az ügyfél még aznap jelentkezzen, és nézzék meg az autót.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Szabad-e kedvezményt adni egy Google-értékelésért?</h3>
+      <p>Nem. A Google szabályai szerint tilos ösztönzőt — fizetést, kedvezményt, ingyenes terméket vagy szolgáltatást — kínálni értékelésért, és tilos csak az elégedett ügyfelektől szelektíven értékelést kérni. Az értékeléskérő e-mailt vagy QR-kódot minden ügyfélnek egyformán kell küldeni.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Lehet-e mesterséges intelligenciával válaszolni a Google-értékelésekre?</h3>
+      <p>Igen, ha ember hagyja jóvá. A rendszer az értékelés tartalmához igazított válaszjavaslatot készít, a szerviz pedig jóváhagyja, átírja vagy elveti. A BrightLocal 2026-os felmérése szerint a válaszadók 50%-a kevésbé valószínű, hogy sablonos, általános választ adó vállalkozást választ, ezért a javaslatnak a konkrét értékelésre kell reagálnia.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mennyibe kerül a Google-értékelések kezelése a Peak AI-nál?</h3>
+      <p>A PEAK Pro csomagban (299 000 Ft + áfa havonta, 2 forrásig) alapból benne van: válaszjavaslat jóváhagyással és értékeléskérés e-mailben. A PEAK AI Reception csomaghoz felárral kérhető, a PEAK Booking mellé nem kínáljuk. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, bármikor lemondható 30 napos felmondási idővel.</p>
+    </div>
+  </div>
+  <h2>Források</h2>
+  <ul class="note" style="padding-left:20px">
+    <li>BrightLocal: <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Local Consumer Review Survey 2026</a> (2026. február 11.; 1002 amerikai felnőtt fogyasztó) — 97% olvas értékelést, 89% elvárja a választ, 80% / 42% a válaszadás hatásáról, 50% a sablonos válaszokról, 19% aznapi válasz, 68% / 31% csillaghatár, 47% a 20 alatti értékelésszámról, 74% az utolsó három hónapról.</li>
+    <li>Proserpio, D. – Zervas, G.: Online Reputation Management: Estimating the Impact of Management Responses on Consumer Reviews. Marketing Science, 2017 — összefoglaló: <a href="https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Want-to-improve-your-business-s-online-ratings-Make-sure-to-respond-to-reviews" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">INFORMS sajtóközlemény</a> (+0,12 csillag, +12% értékelés).</li>
+    <li>Google Cégprofil súgó: <a href="https://support.google.com/business/answer/3474050?hl=en" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Manage customer reviews</a> — válaszok ellenőrzése (általában legfeljebb 10 perc, akár 30 nap), a válasz a vállalkozás neveként jelenik meg.</li>
+    <li>Google Cégprofil súgó: <a href="https://support.google.com/business/answer/3474122?hl=en" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Tips to get more reviews</a> — válaszadási tippek, privát adatok tilalma, ösztönzők tilalma.</li>
+    <li>Google: <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Prohibited &amp; restricted content</a> (Google Térkép, felhasználói tartalmak) — ösztönzött értékelés, szelektív értékeléskérés, összeférhetetlenség, személyes adatok.</li>
+    <li>Világgazdaság: <a href="https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2026/05/gvh-gazdasagi-versenyhivatal-online-ertekeles" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Óvatosságra int a GVH: egyre több a manipulált online értékelés</a> (2026. május 26.).</li>
+    <li>Peak AI: <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">AI recepciós vs. alkalmazott recepciós</a> — 2026-os minimálbéres munkáltatói költség (364 764 Ft/hó).</li>
+    <li>Peak AI árlista: <a href="/#csomagok" style="color:var(--peak-accent-deep);text-decoration:none">Csomagok</a> (2026. decemberi állapot).</li>
+  </ul>
+
+
+    <div class="author">
+      <div class="author-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Peak AI">
+          <polygon points="20,72 60,6 100,72" fill="#1FAEA8"/>
+          <polygon points="0,72 28,32 56,72" fill="#1FAEA8" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#1FAEA8" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#1FAEA8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Dr. Révész Barnabás</h4>
+        <p>
+          A Peak AI alapítója. Nukleáris medicina szakorvos, egészségügyi közgazdasági
+          végzettséggel — szabályozott iparágban szerzett tapasztalattal épít magyar nyelvű
+          AI telefonos asszisztenseket kis- és középvállalkozásoknak.
+          <a href="mailto:barnabas@peakai.hu" style="color:var(--peak-accent-deep);text-decoration:none">barnabas@peakai.hu</a>
+        </p>
+      </div>
+    </div>
+</article>
+  <div class="next-up">
+    <p class="post-meta">Következő cikk</p>
+    <a class="post-card" href="/blog/gumiszerviz-weboldal-tobb-foglalas/">
+      <h2>Milyen legyen egy gumiszerviz weboldala, hogy több foglalás jöjjön belőle?</h2>
+      <p>Foglalás gomb az első képernyőn, mobilra tervezés, rendszámos foglalóűrlap, kalkulátor egyenesen a foglalóba, és hogyan vezet a Google-profil a foglaláshoz.</p>
+      <span class="post-more">Elolvasom →</span>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="cta on-dark">
+      <h2>Nézzük meg élőben, az Ön cégére szabva.</h2>
+      <p>
+        Megmutatjuk, hogyan hangzana az asszisztens az Ön vállalkozásának nevében, és
+        közben látja, ahogy a lefoglalt időpont megjelenik a naptárban. 10 perc az egész,
+        döntés és szerződés nélkül.
+      </p>
+      <a class="btn" href="/#kapcsolat">Kérek egy demót</a>
+    </div>
+  </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo logo-foot" href="/" aria-label="Peak AI — Reach higher ground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img">
+            <g transform="translate(0,20)">
+              <polygon points="20,72 60,6 100,72" fill="#5DE8E2"/>
+              <polygon points="0,72 28,32 56,72" fill="#5DE8E2" opacity="0.55"/>
+              <polygon points="62,72 90,38 118,72" fill="#5DE8E2" opacity="0.75"/>
+              <rect x="0" y="72" width="120" height="2" fill="#5DE8E2" opacity="0.9"/>
+            </g>
+            <text x="170" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#F4F6FA">Peak</text>
+            <text x="354" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#5DE8E2"> AI</text>
+            <line x1="170" y1="115" x2="220" y2="115" stroke="#5DE8E2" stroke-width="2"/>
+            <text x="232" y="121" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="3" fill="#A8B1BD">REACH HIGHER GROUND</text>
+          </svg>
+        </a>
+        <p style="margin:20px 0 0;color:var(--peak-mist)">AI telefonos asszisztens<br>kis- és középvállalkozásoknak.</p>
+      </div>
+      <div>
+        <span class="foot-h">Kapcsolat</span>
+        <p style="margin:0">
+          <a href="mailto:barnabas@peakai.hu">barnabas@peakai.hu</a><br>
+          Magyarország
+        </p>
+      </div>
+      <div>
+        <span class="foot-h">Oldalak</span>
+        <p style="margin:0">
+          <a href="/#hogyan">Hogyan működik</a><br>
+          <a href="/#csomagok">Csomagok</a><br>
+          <a href="/blog/">Blog</a><br>
+          <a href="/#kapcsolat">Kapcsolat</a>
+        </p>
+      </div>
+    </div>
+    <p class="tiny">
+      © 2026 Peak AI ·
+      A bruttó árak 27% áfával számolva, tájékoztató jelleggel. ·
+      A mintaszámítások szemléltető modellek, nem konkrét vállalkozás mért adatai.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
