@@ -307,6 +307,96 @@ text-transform:uppercase; color:var(--peak-glacier); display:block; margin-botto
 .listen-title{font-family:var(--font-display);font-weight:600;color:var(--peak-summit);font-size:1rem;letter-spacing:-.01em}
 .listen-sub{font-size:.82rem;color:var(--peak-glacier);margin:2px 0 0;font-family:var(--font-mono);letter-spacing:.04em}
 .listen audio{width:100%;height:36px;filter:invert(1) hue-rotate(180deg) saturate(.6)}
+
+/* ─── 2026-12: vizuális bemutató elemek (mockupok, csatornák, mobil CTA) ─── */
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-grid h1{font-size:clamp(2.1rem,3.9vw,3.2rem);max-width:15ch}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.hero-visual{position:relative;padding:28px 0 40px}
+.mock{background:#F4F6FA;border:1px solid #2C3542;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);color:var(--peak-ridge);font-size:.82rem;line-height:1.35}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#E8ECF2;border-bottom:1px solid var(--line);font-family:var(--font-display)}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#C9CED6;display:block}
+.mock-bar b{margin-left:10px;font-weight:600;font-size:.82rem;color:var(--peak-obsidian)}
+.mock-bar em{margin-left:auto;font-style:normal;font-family:var(--font-mono);font-size:.68rem;color:var(--peak-glacier)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.board-col h4{margin:0 0 6px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--peak-glacier);font-weight:500}
+.chip{background:#fff;border:1px solid var(--line);border-left:3px solid var(--peak-accent-deep);border-radius:8px;padding:7px 8px;margin-bottom:7px}
+.chip .t{font-family:var(--font-mono);font-size:.66rem;color:var(--peak-glacier)}
+.chip .n{font-weight:700;color:var(--peak-obsidian);font-size:.78rem}
+.chip .s{font-size:.72rem;color:var(--peak-ridge)}
+.chip.free{border-style:dashed;border-left-width:1px;background:transparent;color:var(--peak-glacier);text-align:center;font-size:.7rem;padding:10px 6px}
+.chn{display:inline-block;margin-top:4px;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:rgba(31,174,168,.12);color:#137F7A}
+.chn.web{background:rgba(90,100,114,.12);color:#3B4350}
+.chn.partner{background:rgba(255,212,121,.35);color:#7A5A12}
+.chn.pult{background:rgba(30,35,44,.08);color:#1E232C}
+.mock-cap{margin:8px 2px 0;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.08em;color:var(--peak-glacier);text-transform:uppercase}
+.float{position:absolute;background:var(--peak-basalt);border:1px solid #2C3542;border-radius:12px;padding:10px 14px;color:var(--peak-summit);font-size:.8rem;line-height:1.35;box-shadow:0 14px 40px rgba(0,0,0,.4);display:flex;gap:10px;align-items:flex-start;max-width:260px;animation:floatIn .7s ease both}
+.float small{display:block;color:var(--peak-mist);font-size:.72rem}
+.float .dot{width:9px;height:9px;border-radius:50%;background:var(--peak-accent);margin-top:5px;flex:none;box-shadow:0 0 0 4px rgba(93,232,226,.15)}
+.float.f1{top:-34px;right:-18px;animation-delay:.3s}
+.float.f2{bottom:96px;left:-40px;animation-delay:.9s}
+.float.f3{bottom:-26px;right:6px;animation-delay:1.5s}
+.float.f3 .dot{background:var(--peak-solar);box-shadow:0 0 0 4px rgba(255,212,121,.15)}
+@keyframes floatIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+@media(max-width:1000px){.float.f1{right:0}.float.f2{left:0}}
+@media(max-width:560px){.float{position:static;margin-top:10px;max-width:none}.hero-visual{padding:0}}
+
+.channels{padding:34px 0;border-bottom:1px solid var(--line);background:var(--surface)}
+.channels .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.channels p{margin:0;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ch-list{display:flex;gap:8px;flex-wrap:wrap}
+.ch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;color:var(--peak-ridge);background:var(--bg)}
+.ch svg{width:16px;height:16px;stroke:var(--peak-accent-deep);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:1100px){.steps5{grid-template-columns:repeat(5,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.steps5>.card{scroll-snap-align:start}}
+.steps5 .card{padding:22px;display:flex;flex-direction:column}
+.steps5 h3{font-size:1.04rem}
+.steps5 p{font-size:.9rem}
+.mini{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.76rem;line-height:1.4}
+.mini .row b{white-space:nowrap}
+.mini .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.mini .lbl{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--peak-glacier)}
+.bub{border-radius:10px;padding:6px 9px;margin:4px 0;max-width:90%}
+.bub.ai{background:rgba(31,174,168,.12);color:#0F5F5B}
+.bub.me{background:#EEF1F5;margin-left:auto;text-align:right}
+.sms{background:#EEF1F5;border-radius:12px 12px 12px 3px;padding:8px 10px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:58px;margin-top:6px}
+.bars span{flex:1;background:rgba(31,174,168,.25);border-radius:4px 4px 0 0}
+.bars span:nth-child(odd){background:var(--peak-accent-deep)}
+
+.day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.day-tabs button{font-family:var(--font-display);font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--peak-ridge);cursor:pointer}
+.day-tabs button[aria-selected="true"]{background:var(--peak-obsidian);color:var(--peak-summit);border-color:var(--peak-obsidian)}
+.day-panel{display:none;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.day-panel.on{display:grid}
+@media(max-width:900px){.day-panel.on{grid-template-columns:1fr}}
+.day-panel .mock{box-shadow:0 18px 50px rgba(11,14,19,.12);border-color:var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:.78rem;background:#fff}
+.tbl th{text-align:left;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--peak-glacier);font-weight:500;padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 12px;border-bottom:1px solid #EEF1F5}
+.st{display:inline-block;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.st.ok{background:rgba(31,174,168,.14);color:#137F7A}
+.st.cb{background:rgba(255,212,121,.4);color:#7A5A12}
+.st.inf{background:#EEF1F5;color:#3B4350}
+.st.wait{background:#EEF1F5;color:#3B4350}
+.rep{padding:16px;background:#fff}
+.rep .bars{height:120px;gap:10px}
+.rep-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.74rem;color:var(--peak-glacier)}
+.rep-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.trust{margin-top:22px}
+.trust .card{display:flex;gap:14px;align-items:flex-start;padding:22px}
+.trust .ic{width:40px;height:40px;border-radius:10px;background:rgba(31,174,168,.12);display:grid;place-items:center;flex:none}
+.trust .ic svg{width:20px;height:20px;stroke:var(--peak-accent-deep);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust h3{font-size:1rem;margin-bottom:.25em}
+.trust p{font-size:.9rem;margin:0}
+
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,14,19,.94);backdrop-filter:blur(10px);border-top:1px solid #2C3542;transform:translateY(110%);transition:transform .25s}
+.mcta.show{transform:none}
+.mcta .btn{display:block;text-align:center;width:100%}
+@media(max-width:760px){.mcta{display:block}#pk-chat-btn{bottom:84px!important}#pk-chat-panel{bottom:154px!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -413,6 +503,8 @@ text-transform:uppercase; color:var(--peak-glacier); display:block; margin-botto
 
 <header class="hero on-dark" id="top">
 <div class="wrap">
+<div class="hero-grid">
+<div>
 <p class="eyebrow">Peak AI</p>
 <h1>Telefon, foglalás, értékelések: rendszert építünk rá, ami éjjel-nappal, automatikusan működik.</h1>
 <p class="lede">
@@ -437,7 +529,47 @@ az Ön folyamatára szabjuk.
 <audio id="listenAudio" preload="metadata" controls src="/assets/demo-hivas.mp3"></audio>
 </div>
 </div>
+<div class="hero-visual" aria-hidden="true">
+<div class="mock">
+<div class="mock-bar"><i></i><i></i><i></i><b>Pult · napi tábla</b><em>csütörtök</em></div>
+<div class="board">
+<div class="board-col"><h4>1. állás</h4>
+<div class="chip"><div class="t">08:00</div><div class="n">Kovács P.</div><div class="s">Téli gumicsere</div><span class="chn">Telefon</span></div>
+<div class="chip"><div class="t">09:30</div><div class="n">Nagy É.</div><div class="s">Centrírozás</div><span class="chn web">Web</span></div>
+<div class="chip free">szabad 11:00</div></div>
+<div class="board-col"><h4>2. állás</h4>
+<div class="chip"><div class="t">08:30</div><div class="n">Flotta Kft.</div><div class="s">Szezonális csere ×4</div><span class="chn partner">Partner</span></div>
+<div class="chip"><div class="t">10:30</div><div class="n">Tóth G.</div><div class="s">Defektjavítás</div><span class="chn">Telefon</span></div></div>
+<div class="board-col"><h4>3. állás</h4>
+<div class="chip free">szabad 08:00</div>
+<div class="chip"><div class="t">09:00</div><div class="n">Szabó K.</div><div class="s">Gumicsere + tárolás</div><span class="chn pult">Pult</span></div>
+<div class="chip"><div class="t">11:30</div><div class="n">Varga L.</div><div class="s">Téli gumicsere</div><span class="chn web">Web</span></div></div>
+</div>
+</div>
+<p class="mock-cap" style="color:var(--peak-glacier)">Mintaadatok · így látja a pult</p>
+<div class="float f1"><span class="dot"></span><div><b>Új foglalás telefonon</b><small>21:47 · Kovács P. · téli gumicsere</small></div></div>
+<div class="float f2"><span class="dot"></span><div><b>SMS-visszaigazolás elküldve</b><small>csütörtök 08:00 · 1. állás</small></div></div>
+<div class="float f3"><span class="dot"></span><div><b>Visszahívás-kérés rögzítve</b><small>ajánlatot kér, holnap reggel hívandó</small></div></div>
+</div>
+</div>
+</div>
 </header>
+
+<div class="channels" aria-label="Foglalási csatornák">
+<div class="wrap">
+<p>Egy naptárba fut minden:</p>
+<div class="ch-list">
+<span class="ch"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Telefon</span>
+<span class="ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Weboldal</span>
+<span class="ch"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Google-profil</span>
+<span class="ch"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</span>
+<span class="ch"><svg viewBox="0 0 24 24"><rect x="1" y="7" width="15" height="10" rx="1"/><path d="M16 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Flotta- és partnercégek</span>
+<span class="ch"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>E-mail</span>
+<span class="ch"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>Pult</span>
+</div>
+</div>
+</div>
+
 
 <section class="alt" id="szolgaltatasok">
 <div class="wrap">
@@ -566,36 +698,91 @@ Ugyanaz a szám, ugyanaz a telefon. Az asszisztens csak akkor lép be, ha
 <div class="wrap">
 <div class="section-head">
 <p class="eyebrow">Telefonos asszisztens · hogyan működik</p>
-<h2>Három lépés, és nincs több elveszett hívás.</h2>
+<h2>A csörgéstől a havi riportig, emberi beavatkozás nélkül.</h2>
 </div>
-<div class="grid g3">
+<div class="steps5">
 <div class="card">
 <div class="step-n">01</div>
-<h3>Átirányítás</h3>
-<p style="font-size:.96rem">
-A meglévő céges számát úgy állítjuk be, hogy ha Ön 20 másodpercen belül nem veszi
-fel, a hívás átcsúszik az asszisztensre. Szolgáltatót váltani nem kell,
-számot cserélni nem kell.
-</p>
+<h3>Bejön a hívás</h3>
+<p>Ha 20 másodpercen belül nem veszi fel, a hívás átcsúszik az asszisztensre. Szolgáltatót és számot nem kell cserélni.</p>
+<div class="mini" aria-hidden="true"><div class="lbl">Bejövő hívás</div><div class="row"><b>+36 30 ••• ••12</b><span class="st cb">átirányítva</span></div></div>
 </div>
 <div class="card">
 <div class="step-n">02</div>
 <h3>Beszélgetés</h3>
-<p style="font-size:.96rem">
-Az asszisztens magyarul, magázódva felveszi. Megkérdezi a nevet, a problémát,
-a helyszínt és azt, mikor lenne jó az időpont. Ha nem érti, visszakérdez —
-nem találgat.
-</p>
+<p>Magyarul, magázódva felveszi, megkérdezi a nevet, a munkát és az időpontot. Ha nem érti, visszakérdez, nem találgat.</p>
+<div class="mini" aria-hidden="true"><div class="bub ai">Miben segíthetek?</div><div class="bub me">Téli gumicserére kérnék időpontot.</div><div class="bub ai">Csütörtök 8:00 megfelel?</div></div>
 </div>
 <div class="card">
 <div class="step-n">03</div>
-<h3>Rögzítés</h3>
-<p style="font-size:.96rem">
-A beszélgetés végén az adatok azonnal megjelennek a naptárában és a rendszerében,
-a visszahívási számmal együtt. Ön SMS-t vagy e-mailt kap. Reggel csak
-vissza kell hívnia.
-</p>
+<h3>Foglalás a naptárban</h3>
+<p>A foglalás azonnal bekerül a naptárba, ugyanoda, ahová a webes és a pultos foglalások. Dupla foglalás nem lehet.</p>
+<div class="mini" aria-hidden="true"><div class="chip" style="margin:0"><div class="t">CSÜT 08:00 · 1. állás</div><div class="n">Kovács P.</div><div class="s">Téli gumicsere</div><span class="chn">Telefon</span></div></div>
 </div>
+<div class="card">
+<div class="step-n">04</div>
+<h3>Visszaigazolás</h3>
+<p>Az ügyfél SMS-ben vagy e-mailben megkapja az időpontot, Ön pedig értesítést kap a foglalásról vagy a visszahívás-kérésről.</p>
+<div class="mini" aria-hidden="true"><div class="lbl">SMS</div><div class="sms">Időpontja rögzítve: csütörtök 08:00. Várjuk szeretettel!</div></div>
+</div>
+<div class="card">
+<div class="step-n">05</div>
+<h3>Havi riport</h3>
+<p>Látja, hány hívást vett fel az asszisztens, ebből mennyi lett foglalás, és melyik csatorna hozza a legtöbb ügyfelet.</p>
+<div class="mini" aria-hidden="true"><div class="lbl">Foglalások csatornánként</div><div class="bars"><span style="height:70%"></span><span style="height:45%"></span><span style="height:90%"></span><span style="height:35%"></span><span style="height:60%"></span><span style="height:80%"></span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="egy-nap">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Így néz ki egy nap</p>
+<h2>Egy felület, ahol minden látszik.</h2>
+<p class="lede">Ugyanazt látja a pult, a műhely és a vezető: ki jön ma, ki hívott, mi vár visszahívásra, és mi érkezett meg a raktárba.</p>
+</div>
+<div class="day-tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="pult">Pult</button>
+<button role="tab" aria-selected="false" data-tab="hivas">Hívásnapló</button>
+<button role="tab" aria-selected="false" data-tab="raktar">Beérkező abroncsok</button>
+<button role="tab" aria-selected="false" data-tab="riport">Riport</button>
+</div>
+<div class="day-panel on" data-panel="pult">
+<div class="mock" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><b>Pult · napi tábla</b><em>mintaadatok</em></div>
+<table class="tbl"><tr><th>Idő</th><th>Ügyfél</th><th>Munka</th><th>Csatorna</th><th>Állapot</th></tr>
+<tr><td>08:00</td><td>Kovács P.</td><td>Téli gumicsere</td><td><span class="chn">Telefon</span></td><td><span class="st ok">megérkezett</span></td></tr>
+<tr><td>08:30</td><td>Flotta Kft.</td><td>Szezonális csere ×4</td><td><span class="chn partner">Partner</span></td><td><span class="st wait">várjuk</span></td></tr>
+<tr><td>09:00</td><td>Szabó K.</td><td>Gumicsere + tárolás</td><td><span class="chn pult">Pult</span></td><td><span class="st wait">várjuk</span></td></tr>
+<tr><td>09:30</td><td>Nagy É.</td><td>Centrírozás</td><td><span class="chn web">Web</span></td><td><span class="st wait">várjuk</span></td></tr>
+</table></div>
+<div><h3>A nap egy pillantásra</h3><p>Állásonként látja a foglalásokat, a csatornát és a munka állapotát. Időpontot áthelyezni, munkát cserélni egy kattintás.</p></div>
+</div>
+<div class="day-panel" data-panel="hivas">
+<div class="mock" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><b>Hívásnapló</b><em>mintaadatok</em></div>
+<table class="tbl"><tr><th>Idő</th><th>Hívó</th><th>Eredmény</th><th></th></tr>
+<tr><td>21:47</td><td>+36 30 ••• ••12</td><td><span class="st ok">foglalás</span></td><td>leirat →</td></tr>
+<tr><td>19:05</td><td>+36 20 ••• ••48</td><td><span class="st cb">visszahívás</span></td><td>leirat →</td></tr>
+<tr><td>17:32</td><td>+36 70 ••• ••03</td><td><span class="st inf">információ</span></td><td>leirat →</td></tr>
+<tr><td>12:14</td><td>+36 30 ••• ••77</td><td><span class="st ok">foglalás</span></td><td>leirat →</td></tr>
+</table></div>
+<div><h3>Minden hívás visszanézhető</h3><p>Minden beszélgetésnek megvan a leirata és az eredménye. Nincs fekete doboz: azt is látja, mit mondott az asszisztens.</p></div>
+</div>
+<div class="day-panel" data-panel="raktar">
+<div class="mock" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><b>Beérkező abroncsok</b><em>mintaadatok</em></div>
+<table class="tbl"><tr><th>Rendszám</th><th>Partner</th><th>Méret</th><th>Állapot</th></tr>
+<tr><td>ABC-123</td><td>Flotta Kft.</td><td>205/55 R16</td><td><span class="st ok">megérkezett</span></td></tr>
+<tr><td>XYZ-987</td><td>Lízing Zrt.</td><td>225/45 R17</td><td><span class="st wait">várjuk</span></td></tr>
+<tr><td>AA-BC-321</td><td>Flotta Kft.</td><td>195/65 R15</td><td><span class="st ok">felszerelve</span></td></tr>
+</table></div>
+<div><h3>Egyedi modul, a cég folyamatára szabva</h3><p>Példa egy gumiszerviznek épített modulra: a flottapartnerek e-mailben küldött abroncsai automatikusan bekerülnek, és a pult látja, mi érkezett meg.</p></div>
+</div>
+<div class="day-panel" data-panel="riport">
+<div class="mock" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i><b>Havi riport</b><em>mintaadatok</em></div>
+<div class="rep"><div class="lbl" style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--peak-glacier)">Foglalások hetente, csatornánként</div>
+<div class="bars"><span style="height:55%"></span><span style="height:30%"></span><span style="height:72%"></span><span style="height:40%"></span><span style="height:88%"></span><span style="height:52%"></span><span style="height:64%"></span><span style="height:38%"></span></div>
+<div class="rep-legend"><span><i style="background:var(--peak-accent-deep)"></i>Telefon</span><span><i style="background:rgba(31,174,168,.25)"></i>Web és pult</span></div></div></div>
+<div><h3>Számokkal látja, mit hoz</h3><p>Hány hívást vett fel az asszisztens munkaidőn kívül, ebből hány lett foglalás, és melyik csatorna hozza a legtöbb ügyfelet.</p></div>
 </div>
 </div>
 </section>
@@ -841,6 +1028,14 @@ a sorrend fordított: előbb látja működni a saját cégén, utána beszélü
 </ul>
 </div>
 </div>
+<div class="grid g3 trust">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h3>EU-s adatközpont</h3><p>Az ügyféladatbázis EU-s adatközpontban fut, titkosított kapcsolaton.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><div><h3>Adatfeldolgozói szerződés</h3><p>Magyar cég áll a szerződésben, a felhasznált szolgáltatókat tételesen megnevezzük.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><h3>Visszanézhető hívások</h3><p>Minden beszélgetés leirata és eredménye megmarad, bármikor visszanézhető.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div><div><h3>Nincs dupla foglalás</h3><p>Az ütközést az adatbázis zárja ki, akárhonnan jön a foglalás.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><div><h3>Nincs éves kötöttség</h3><p>A szolgáltatás bármikor lemondható, és 14 napos díjmentes próbával indul.</p></div></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h3>Ön dönt, mi megy ki</h3><p>Az asszisztens hangját, stílusát és tiltásait Önnel közösen állítjuk be.</p></div></div>
+</div>
 </div>
 </section>
 
@@ -1008,6 +1203,22 @@ if(window.peakTrack) peakTrack('visszahivas_keres',{mikor:mikor});
 }).catch(function(){ say('Valami elromlott. Kérjük, próbálja újra, vagy írjon a barnabas@peakai.hu címre.','err'); })
 .finally(function(){ sb.disabled=false; sb.textContent='Kérem a visszahívást'; });
 });
+})();
+</script>
+<div class="mcta" id="mcta"><a class="btn" href="#kapcsolat">Kérek egy 10 perces demót</a></div>
+<script>
+(function(){
+var tabs=document.querySelectorAll('.day-tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+document.querySelectorAll('.day-panel').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-panel')===b.getAttribute('data-tab'))});
+});});
+var bar=document.getElementById('mcta'),hero=document.getElementById('top'),kap=document.getElementById('kapcsolat');
+if(!bar||!('IntersectionObserver' in window))return;
+var heroVis=true,kapVis=false;
+function upd(){bar.classList.toggle('show',!heroVis&&!kapVis)}
+new IntersectionObserver(function(e){heroVis=e[0].isIntersecting;upd()}).observe(hero);
+if(kap)new IntersectionObserver(function(e){kapVis=e[0].isIntersecting;upd()}).observe(kap);
 })();
 </script>
 </body>
