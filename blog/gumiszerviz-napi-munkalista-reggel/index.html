@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/consent.js" defer></script>
+<title>Hogyan legyen meg a gumiszerviz napi munkalistája reggelre, és mi kerüljön rá? | Peak AI</title>
+<meta name="description" content="Mi kerüljön egy gumiszerviz napi munkalistájára (rendszám, munkatípus, méret, flottás abroncs állapota, szerelői megjegyzés), hogyan álljon össze automatikusan minden csatornából, és mennyibe kerül egy kiesett időpont. Modellszámítással.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="canonical" href="https://peakai.hu/blog/gumiszerviz-napi-munkalista-reggel/">
+<meta property="og:title" content="Hogyan legyen meg a gumiszerviz napi munkalistája reggelre, és mi kerüljön rá?">
+<meta property="og:description" content="Mi kerüljön egy gumiszerviz napi munkalistájára (rendszám, munkatípus, méret, flottás abroncs állapota, szerelői megjegyzés), hogyan álljon össze automatikusan minden csatornából, és mennyibe kerül egy kiesett időpont. Modellszámítással.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://peakai.hu/blog/gumiszerviz-napi-munkalista-reggel/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:site_name" content="Peak AI">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="author" content="Dr. Révész Barnabás">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpolygon points='20,72 60,6 100,72' fill='%235DE8E2'/%3E%3Cpolygon points='0,72 28,32 56,72' fill='%235DE8E2' opacity='.55'/%3E%3Cpolygon points='62,72 90,38 118,72' fill='%235DE8E2' opacity='.75'/%3E%3Crect x='0' y='72' width='120' height='2' fill='%235DE8E2' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Hogyan legyen meg a gumiszerviz napi munkalistája reggelre, és mi kerüljön rá?",
+   "description": "Mi kerüljön egy gumiszerviz napi munkalistájára (rendszám, munkatípus, méret, flottás abroncs állapota, szerelői megjegyzés), hogyan álljon össze automatikusan minden csatornából, és mennyibe kerül egy kiesett időpont. Modellszámítással.",
+   "inLanguage": "hu-HU",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "image": "https://peakai.hu/assets/og/blog.png",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://peakai.hu/blog/gumiszerviz-napi-munkalista-reggel/"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Dr. Révész Barnabás",
+    "jobTitle": "alapító, Peak AI",
+    "email": "barnabas@peakai.hu"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Peak AI",
+    "url": "https://peakai.hu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Peak AI",
+     "item": "https://peakai.hu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://peakai.hu/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Napi munkalista gumiszervizben",
+     "item": "https://peakai.hu/blog/gumiszerviz-napi-munkalista-reggel/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mi kerüljön egy gumiszerviz napi munkalistájára?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Soronként egy autó, időrendben: időpont és várható időtartam, rendszám, munkatípus, abroncsméret és márka, honnan jön a gumi (az ügyfél hozza, gumihotelből, vagy a flottakezelő küldte, és megérkezett-e), szerelői megjegyzés, a foglalás forrása és a munkaállapot. Az ügyfél telefonszáma és e-mail-címe nem kell a nyomtatott listára."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hogyan lehet a napi listát automatikusan előállítani?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Úgy, hogy minden foglalás — online, telefonos, pultos és flottás partnertől érkező — ugyanabba a naptárba és adatbázisba kerüljön. Ekkor a napi lista egyszerűen az aznapi foglalások időrendi nézete, amelyet reggel csak ki kell nyomtatni."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Honnan tudja a pult, hogy egy flottás autóhoz megérkezett-e az abroncs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ha a beérkező szetteket rendszám szerint, állapottal (Várjuk, Megérkezett, Felszerelve) tartják nyilván, és ez a foglaláshoz kapcsolódik, a napi listán minden flottás sornál látszik az állapot. Így a hiányzó szett már előző nap kiderül, nem reggel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Papíron vagy képernyőn legyen a munkalista?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mindkettőn, ugyanabból az adatból: a szerelőknek nyomtatott napi lista, a pultnak élő munkaállapot-tábla. A napközbeni változásokat a táblán érdemes rögzíteni, mert a papírra írt módosítás este elvész."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mennyibe kerül egy munkaállapot-tábla nyomtatható napi listával a Peak AI-nál?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A PEAK Booking csomagban (59 000 Ft + áfa havonta) benne van, a saját domainen futó foglalóval, rendszám- és szerelői megjegyzés mezővel, ütközésvédelemmel, e-mailes visszaigazolással és emlékeztetővel. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, bármikor lemondható 30 napos felmondási idővel."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo logo-nav" href="/" aria-label="Peak AI">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img">
+        <g transform="translate(0,15)">
+          <polygon points="20,72 60,6 100,72" fill="#0B0E13"/>
+          <polygon points="0,72 28,32 56,72" fill="#0B0E13" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#0B0E13" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#0B0E13" opacity="0.9"/>
+        </g>
+        <text x="170" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#0B0E13">Peak</text>
+        <text x="354" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#1FAEA8"> AI</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="/#hogyan">Hogyan működik</a>
+      <a href="/#tudas">Mit tud</a>
+      <a href="/#csomagok">Csomagok</a>
+      <a href="/#kinek">Kinek</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/kalkulator/">Kalkulátor</a>
+    </div>
+    <a class="btn btn-sm" href="/#kapcsolat">Demót kérek</a>
+  </div>
+</nav>
+<article class="article">
+  <p class="breadcrumb"><a href="/">Peak AI</a> › <a href="/blog/">Blog</a> › Napi munkalista gumiszervizben</p>
+  <h1>Hogyan legyen meg a gumiszerviz napi munkalistája reggelre, és mi kerüljön rá?</h1>
+  <p class="post-meta" style="margin:18px 0 30px">2026. december 4. · 8 perc olvasás</p>
+  <div class="answer">
+    <p class="post-meta">Rövid válasz</p>
+    <p><strong>A napi munkalistát ne reggel rakják össze, hanem a foglalórendszer állítsa elő automatikusan</strong> minden csatornából (online, telefon, pult, flottás partner), időrendben, így nyitáskor már ki van nyomtatva. Egy sorra ez kerüljön: <strong>időpont, rendszám, munkatípus, abroncsméret, honnan jön a gumi</strong> (az ügyfél hozza, gumihotelből, vagy a flottakezelő küldte, és megérkezett-e), <strong>szerelői megjegyzés és munkaállapot</strong>. Modellszámítás: ha a pult reggelente 20 percet tölt a lista kézi összeállításával, az havonta 7 óra, kb. 14 700 Ft munkaidő — a nagyobb veszteség azonban az a szezonális időpont, amely azért esik ki, mert a flottás szett nem érkezett meg, és ezt csak reggel vették észre.</p>
+  </div>
+
+  <h2>Miért nem jó, ha a napi listát reggel, kézzel rakják össze?</h2>
+  <p>Mert reggel már ügyfél áll a pultnál, és amit ilyenkor derítenek ki — hiányzó abroncs, rossz méret, elírt rendszám —, azon aznap már nem lehet segíteni.</p>
+  <p>Egy gumiszervizbe ma jellemzően négy úton jön foglalás: az ügyfél online foglal, telefonon hív, személyesen beugrik, vagy egy flottakezelő, lízingcég küldi az autót. Ha ezek külön helyen élnek — füzetben, Excelben, e-mailben, egy partnerportálon —, akkor a napi listát valakinek minden reggel össze kell másolnia. Ez három hibát hoz rendszeresen:</p>
+  <ul>
+    <li><strong>Kimaradt foglalás.</strong> Ami e-mailben vagy egy partnerportálon jött, az nem kerül át, és az autó „váratlanul” megérkezik.</li>
+    <li><strong>Hiányzó abroncs.</strong> A flottás autóhoz a partner küldi a szettet; ha senki nem nézte meg előző nap, hogy megjött-e, az időpont reggel derül ki üresnek.</li>
+    <li><strong>Hiányzó információ a szerelőnek.</strong> Méret, zárócsavar-kulcs helye, „a bal első lassan ereszt” — ha ez csak a telefonáló kolléga fejében van, a szerelő újra megkérdezi az ügyfelet, vagy nem kérdezi meg.</li>
+  </ul>
+  <p>A szezon ráadásul hosszú. Az Economx 2024-es összeállításában a Marso személyabroncs-üzletágának vezetője szerint az őszi csereszezon általában október közepén indul, és egészen december közepéig tart, a lízing- és flottás autók cseréje pedig már szeptember végén elkezdődik. Ez nagyjából két és fél hónapnyi telt nap, amikor a reggeli lista minden hibája sorban álló ügyfélként jelentkezik.</p>
+
+  <h2>Mi kerüljön a gumiszerviz napi munkalistájára?</h2>
+  <p>Minden, amire a szerelőnek szüksége van ahhoz, hogy ne kelljen visszakérdeznie — és semmi olyan, ami nem a mai munkához kell.</p>
+  <p>Az alábbi mezők egy sorba férnek el nyomtatásban is. A sorrend időrend, és minden sor egy autó.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Mező</th><th>Miért kell</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Időpont és várható időtartam</b></td><td>A szerelő látja, mikor jön a következő autó, és mi fér be közé</td></tr>
+      <tr><td><b>Rendszám</b></td><td>Ez azonosítja az autót a parkolóban, a gumihotelben és a flottás nyilvántartásban is</td></tr>
+      <tr><td><b>Munkatípus</b></td><td>Szezonális kerékcsere, abroncsszerelés, defektjavítás, centírozás, felnijavítás — ettől függ a gép és az idő</td></tr>
+      <tr><td><b>Abroncsméret, márka</b></td><td>Előre kikészíthető a szett vagy a raktári abroncs</td></tr>
+      <tr><td><b>Honnan jön a gumi</b></td><td>Az ügyfél hozza, gumihotelből jön, vagy a flottakezelő küldte — és ha küldte, megérkezett-e</td></tr>
+      <tr><td><b>Szerelői megjegyzés</b></td><td>Zárócsavar-kulcs helye, keréknyomás-érzékelő, korábbi panasz, külön kérés</td></tr>
+      <tr><td><b>Forrás</b></td><td>Online, telefon, pult vagy melyik flottás partner — a számlázás és az egyeztetés miatt</td></tr>
+      <tr><td><b>Munkaállapot</b></td><td>Például: várható, megérkezett, szerelés alatt, kész — a pult ebből látja, kit hívhat be</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Amit <strong>nem</strong> érdemes a nyomtatott listára tenni: az ügyfél telefonszámát és e-mail-címét. A szerelőnek nincs rá szüksége, a pult a rendszerben látja, a műhelyben hagyott papíron pedig fölöslegesen kint van a személyes adat.</p>
+
+  <h2>Mikor és honnan álljon össze a lista?</h2>
+  <p>Folyamatosan, egyetlen naptárból: minden foglalás abban a pillanatban kerüljön a napi listára, amikor létrejön, így reggel csak ki kell nyomtatni.</p>
+  <p>Ehhez az kell, hogy ne négy nyilvántartás legyen, hanem egy. Az online foglalás, a pultnál felvett időpont és a telefonon kért foglalás ugyanabba az adatbázisba íródik, a flottás partnerek foglalásai pedig vagy közvetlenül (API-n), vagy a partner értesítő e-mailjéből automatikusan, vagy a pult által egy listából kiválasztott flottával kerülnek be. Mivel minden ugyanoda fut, az ütközésvédelem is működhet: ugyanazt az időpontot az adatbázis nem engedi kétszer kiadni, akkor sem, ha a weboldalon és a pultnál egyszerre foglalnak rá.</p>
+  <p>Külön figyelmet érdemelnek a zárás után érkező foglalások. Ha este vagy hétvégén egy telefonos AI-asszisztens veszi fel a hívást és foglal a következő munkanapra, annak a foglalásnak reggel már a listán kell lennie, nem egy hangpostán. Hogy ez hogyan működik a gyakorlatban, azt a <a href="/blog/telefonos-ai-asszisztens-zaras-utan-hetvegen-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">zárás utáni és hétvégi hívásokról szóló cikkünk</a> írja le.</p>
+
+  <h2>Hogyan kerüljön a listára a flottás abroncsok állapota?</h2>
+  <p>Úgy, hogy a lista minden flottás sorában ott legyen a hozzá tartozó szett állapota, és a még meg nem érkezett szettekről a pult előző nap jelzést kapjon.</p>
+  <p>Flottás ügyfélnél gyakran nem az autó tulajdonosa hozza a gumit, hanem a flottakezelő rendeli és küldi a szervizbe. Ha a szett nyilvántartása a foglalástól külön él, a napi lista nem tudja, hogy a délelőtt tízes autóhoz megvan-e az abroncs. Ha viszont minden beérkező szett rendszám szerint, állapottal (<em>Várjuk → Megérkezett → Felszerelve</em>) kerül nyilvántartásba, akkor a napi listán egy pillantással látszik, melyik sor kockázatos. A partner értesítő e-mailjeit a rendszer automatikusan fel tudja dolgozni; ahol bizonytalan, a pultnak jelez, nem talál ki adatot. Ezt részletesen a <a href="/blog/flottas-abroncsok-nyomon-kovetese-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">flottás abroncsok nyomon követéséről szóló cikkünkben</a> mutattuk be.</p>
+  <p class="note"><strong>Modellszámítás — mennyibe kerül egy kiesett szezonális időpont?</strong> Feltevések: egy kerékcsere-szett szerelési díja 24 000 Ft nettó (az Economx 2024-es cikkében a Marso által közölt átlagos ár 17–18 colos szettre; az Ön árai ettől eltérhetnek); a szezonban hetente 1 időpont esik ki azért, mert a flottás szett nem érkezett meg, és ezt csak reggel veszik észre, így a helyére már nem tudnak mást behívni; egy szezonhónap 4 hét (a heti 1 kiesés szemléltető feltevés, nem mért adat). <br>
+  4 × 24 000 Ft = <strong>96 000 Ft nettó munkadíj havonta</strong>, amely nem bevétel lesz, hanem üresjárat. Ha ugyanezt előző délután látják, a pult még szólhat a partnernek, vagy átteheti az időpontot, és a helyére behívhat valakit a várólistáról.</p>
+
+  <h2>Papíron vagy képernyőn legyen a lista a műhelyben?</h2>
+  <p>Mindkettőn: a szerelőknek nyomtatott napi lista, a pultnak képernyős munkaállapot-tábla, és a kettő ugyanabból az adatból készüljön.</p>
+  <p>A műhelyben a papír praktikus: nem kell kesztyűt levenni, nem kell telefonnal a kerékszerelő gép mellett állni, és a szerelő ráírhatja, amit talált. A pultnak viszont élő nézet kell: ki érkezett meg, melyik autó van a gépen, melyik kész, kit lehet hívni, hogy jöhet. Ha a munkaállapot a táblán változik, a pult abból látja, hogy egy korábban végző autó után be lehet-e hívni egy várakozó ügyfelet.</p>
+  <p>Két apró, de hasznos szabály:</p>
+  <ol>
+    <li><strong>A nyomtatott lista dátummal és nyomtatási idővel készüljön.</strong> Ha napközben új foglalás jön, látszik, hogy a papír régebbi, mint a tábla.</li>
+    <li><strong>A napközbeni változás a táblára kerüljön, ne a papírra.</strong> A papíron lévő kézírásos módosítás este elvész, a rendszerben lévő nem.</li>
+  </ol>
+  <p>Ezt építjük, és egy magyar gumiszerviznél élesben működik: pultos munkaállapot-tábla nyomtatható napi listával és heti naptárral, a foglalóban rendszám- és szerelői megjegyzés mezővel, adatbázis-szintű ütközésvédelemmel.</p>
+
+  <h2>Mit érdemes a nap végén lezárni, hogy a holnapi lista is pontos legyen?</h2>
+  <p>Az aznapi sorok állapotát: mi készült el, ki nem jött el, és mire kell a következő alkalommal figyelni.</p>
+  <ul>
+    <li><strong>Meg nem jelent ügyfelek jelölése.</strong> Így a következő szezonban látszik, kinél érdemes emlékeztetőre vagy megerősítésre figyelni. Hogy mi segít ebben, azt a <a href="/blog/meg-nem-jelenesek-csokkentese-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">meg nem jelenésekről szóló cikkünk</a> írja le.</li>
+    <li><strong>Kerékcsavar-utánhúzás.</strong> A Continental abroncsgyártó ajánlása szerint új abroncs felszerelése után kb. 50 km megtétele után a kerékanyákat ellenőrizni, és szükség esetén ugyanarra a nyomatékra utánhúzni kell. Ha ezt a szerviz vállalja, a lezárt munkánál érdemes megjegyzést hagyni, hogy az ügyfél tudjon róla.</li>
+    <li><strong>Profilmélység rögzítése.</strong> A jogszabályi minimum 1,6 mm; szakmai ajánlás szerint nyári abroncsnál legalább 3 mm, télinél legalább 4 mm érdemes (Ayvens, 2026; Economx, 2025). Ha a szerelő felírja, hogy a gumihotelbe kerülő szett 4 mm körül jár, a következő szezon előtt erről az ügyfél időben tájékoztatható, és a cserét nem a szerelőgép mellett kell megbeszélni.</li>
+    <li><strong>Gumihotel-hely.</strong> Ha a leszerelt szett tárolásra kerül, a polchely kerüljön a rendszerbe, ne egy cetlire.</li>
+  </ul>
+
+  <h2>Mennyi időt és pénzt spórol, és mennyibe kerül?</h2>
+  <p>A reggeli lista-összerakás munkaideje kicsi tétel; a valódi haszon a kevesebb kiesett időpont és a kevesebb visszakérdezés.</p>
+  <p class="note"><strong>Modellszámítás — a kézi reggeli lista munkaideje.</strong> Feltevések: a pult reggelente 20 percet tölt a foglalások összemásolásával (szemléltető feltevés); havi 21 munkanap; a munkaidő értéke a 2026-os minimálbér munkáltatói költségével 364 764 Ft / 174 óra ≈ 2 096 Ft/óra (lásd <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">az AI és az alkalmazott recepciós költségét összevető cikkünket</a>). <br>
+  20 perc × 21 nap = 420 perc = 7 óra; 7 × 2 096 Ft ≈ <strong>14 700 Ft havonta</strong>. Ehhez jön a fenti modellszámítás szerinti kiesett időpont: heti egy esetén 96 000 Ft nettó munkadíj egy szezonhónapban.</p>
+  <p>A Peak AI árlistája szerint a pultos munkaállapot-tábla nyomtatható napi listával már a <strong>PEAK Booking csomagban (59 000 Ft + áfa havonta)</strong> benne van, a saját domainen futó foglalóval, rendszám- és szerelői megjegyzés mezővel, adatbázis-szintű ütközésvédelemmel, e-mailes visszaigazolással és automatikus emlékeztetővel együtt. Ha a telefonos foglalásokat is egy AI-asszisztens venné fel, és azok is egyből a napi listára kerülnének, az a <strong>PEAK AI Reception csomag (179 000 Ft + áfa havonta, 300 perc)</strong>; hogy ez havonta valójában mennyibe kerül a percekkel együtt, azt <a href="/blog/ai-telefonos-recepcios-mennyibe-kerul/" style="color:var(--peak-accent-deep);text-decoration:none">az AI telefonos recepciós költségéről szóló cikkünkben</a> számoltuk végig. A flottás partnercégek bekötése egyedi ajánlat alapján, előre egyeztetett áron történik. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és a szolgáltatás bármikor lemondható, 30 napos felmondási idővel.</p>
+
+  <h2>Gyakori kérdések</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Mi kerüljön egy gumiszerviz napi munkalistájára?</h3>
+      <p>Soronként egy autó, időrendben: időpont és várható időtartam, rendszám, munkatípus, abroncsméret és márka, honnan jön a gumi (az ügyfél hozza, gumihotelből, vagy a flottakezelő küldte, és megérkezett-e), szerelői megjegyzés, a foglalás forrása és a munkaállapot. Az ügyfél telefonszáma és e-mail-címe nem kell a nyomtatott listára.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Hogyan lehet a napi listát automatikusan előállítani?</h3>
+      <p>Úgy, hogy minden foglalás — online, telefonos, pultos és flottás partnertől érkező — ugyanabba a naptárba és adatbázisba kerüljön. Ekkor a napi lista egyszerűen az aznapi foglalások időrendi nézete, amelyet reggel csak ki kell nyomtatni.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Honnan tudja a pult, hogy egy flottás autóhoz megérkezett-e az abroncs?</h3>
+      <p>Ha a beérkező szetteket rendszám szerint, állapottal (Várjuk, Megérkezett, Felszerelve) tartják nyilván, és ez a foglaláshoz kapcsolódik, a napi listán minden flottás sornál látszik az állapot. Így a hiányzó szett már előző nap kiderül, nem reggel.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Papíron vagy képernyőn legyen a munkalista?</h3>
+      <p>Mindkettőn, ugyanabból az adatból: a szerelőknek nyomtatott napi lista, a pultnak élő munkaállapot-tábla. A napközbeni változásokat a táblán érdemes rögzíteni, mert a papírra írt módosítás este elvész.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mennyibe kerül egy munkaállapot-tábla nyomtatható napi listával a Peak AI-nál?</h3>
+      <p>A PEAK Booking csomagban (59 000 Ft + áfa havonta) benne van, a saját domainen futó foglalóval, rendszám- és szerelői megjegyzés mezővel, ütközésvédelemmel, e-mailes visszaigazolással és emlékeztetővel. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, bármikor lemondható 30 napos felmondási idővel.</p>
+    </div>
+  </div>
+  <h2>Források</h2>
+  <ul class="note" style="padding-left:20px">
+    <li>Economx: <a href="https://www.economx.hu/gazdasag/2024/10/17/gumicsere-teli-gumi-szereles-gumihotel-798105/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Gumicsere-szezon: erre figyeljen, ha biztonságban akar lenni</a> (2024. október 17.) — Marso: 17–18 colos szett szerelése kb. 24 000 Ft nettó; a szezon október közepétől december közepéig; flottás és lízingautók cseréje szeptember végétől.</li>
+    <li>Continental: <a href="https://www.continental-tires.com/products/b2c/tire-knowledge/retorquing-wheels.html" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Retorquing wheels</a> — a kerékanyák ellenőrzése és utánhúzása kb. 50 km után.</li>
+    <li>Ayvens Magyarország: <a href="https://www.ayvens.com/hu-hu/rolunk/hirek/trendek/gumiabroncs-kisokos/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Gumiabroncs-kisokos</a> (2026. július 30.) — 1,6 mm jogszabályi minimum; ajánlott 3 mm (nyári) és 4 mm (téli).</li>
+    <li>Economx: <a href="https://www.economx.hu/gazdasag/2025/10/27/gumicsere-teligumi-autozas-mire-kell-figyelni-818309/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Itt a gumicsere ideje! Mutatjuk, mire kell figyelni</a> (2025. október 27.) — profilmélység: 1,6 mm minimum, ajánlott 4 mm télen, 3 mm nyáron.</li>
+    <li>Peak AI: <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">AI recepciós vs. alkalmazott recepciós</a> — 2026-os minimálbéres munkáltatói költség (364 764 Ft/hó).</li>
+    <li>Peak AI árlista: <a href="/#csomagok" style="color:var(--peak-accent-deep);text-decoration:none">Csomagok</a> (2026. decemberi állapot).</li>
+  </ul>
+
+
+    <div class="author">
+      <div class="author-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Peak AI">
+          <polygon points="20,72 60,6 100,72" fill="#1FAEA8"/>
+          <polygon points="0,72 28,32 56,72" fill="#1FAEA8" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#1FAEA8" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#1FAEA8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Dr. Révész Barnabás</h4>
+        <p>
+          A Peak AI alapítója. Nukleáris medicina szakorvos, egészségügyi közgazdasági
+          végzettséggel — szabályozott iparágban szerzett tapasztalattal épít magyar nyelvű
+          AI telefonos asszisztenseket kis- és középvállalkozásoknak.
+          <a href="mailto:barnabas@peakai.hu" style="color:var(--peak-accent-deep);text-decoration:none">barnabas@peakai.hu</a>
+        </p>
+      </div>
+    </div>
+</article>
+  <div class="next-up">
+    <p class="post-meta">Következő cikk</p>
+    <a class="post-card" href="/blog/flottas-abroncsok-nyomon-kovetese-gumiszerviz/">
+      <h2>Hogyan lehet nyomon követni a flottás ügyfelek beérkező abroncsait egy gumiszervizben?</h2>
+      <p>Várjuk → Megérkezett → Felszerelve állapotok, rendszám szerinti keresés, a partner-értesítők automatikus feldolgozása, és miért a napi listán derüljön ki, ha egy szett még nincs meg.</p>
+      <span class="post-more">Elolvasom →</span>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="cta on-dark">
+      <h2>Nézzük meg élőben, az Ön cégére szabva.</h2>
+      <p>
+        Megmutatjuk, hogyan hangzana az asszisztens az Ön vállalkozásának nevében, és
+        közben látja, ahogy a lefoglalt időpont megjelenik a naptárban. 10 perc az egész,
+        döntés és szerződés nélkül.
+      </p>
+      <a class="btn" href="/#kapcsolat">Kérek egy demót</a>
+    </div>
+  </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo logo-foot" href="/" aria-label="Peak AI — Reach higher ground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img">
+            <g transform="translate(0,20)">
+              <polygon points="20,72 60,6 100,72" fill="#5DE8E2"/>
+              <polygon points="0,72 28,32 56,72" fill="#5DE8E2" opacity="0.55"/>
+              <polygon points="62,72 90,38 118,72" fill="#5DE8E2" opacity="0.75"/>
+              <rect x="0" y="72" width="120" height="2" fill="#5DE8E2" opacity="0.9"/>
+            </g>
+            <text x="170" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#F4F6FA">Peak</text>
+            <text x="354" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#5DE8E2"> AI</text>
+            <line x1="170" y1="115" x2="220" y2="115" stroke="#5DE8E2" stroke-width="2"/>
+            <text x="232" y="121" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="3" fill="#A8B1BD">REACH HIGHER GROUND</text>
+          </svg>
+        </a>
+        <p style="margin:20px 0 0;color:var(--peak-mist)">AI telefonos asszisztens<br>kis- és középvállalkozásoknak.</p>
+      </div>
+      <div>
+        <span class="foot-h">Kapcsolat</span>
+        <p style="margin:0">
+          <a href="mailto:barnabas@peakai.hu">barnabas@peakai.hu</a><br>
+          Magyarország
+        </p>
+      </div>
+      <div>
+        <span class="foot-h">Oldalak</span>
+        <p style="margin:0">
+          <a href="/#hogyan">Hogyan működik</a><br>
+          <a href="/#csomagok">Csomagok</a><br>
+          <a href="/blog/">Blog</a><br>
+          <a href="/#kapcsolat">Kapcsolat</a>
+        </p>
+      </div>
+    </div>
+    <p class="tiny">
+      © 2026 Peak AI ·
+      A bruttó árak 27% áfával számolva, tájékoztató jelleggel. ·
+      A mintaszámítások szemléltető modellek, nem konkrét vállalkozás mért adatai.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
