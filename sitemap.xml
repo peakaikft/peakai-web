@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://peakai.hu/blog/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -185,5 +185,11 @@
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://peakai.hu/blog/gumiszerviz-napi-munkalista-reggel/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
