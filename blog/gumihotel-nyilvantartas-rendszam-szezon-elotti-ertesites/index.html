@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/consent.js" defer></script>
+<title>Hogyan tartsa nyilván egy gumiszerviz a gumihotelt rendszám szerint, és hogyan értesítse az ügyfeleket a szezon előtt? | Peak AI</title>
+<meta name="description" content="Mi kerüljön egy gumihotel-rekordba (rendszám, méret, profilmélység, DOT, polchely-kód), hogyan tárolják a szetteket, mikor és mit írjon a szezon előtti értesítő foglalási linkkel, és mennyit ér mindez. Modellszámítással, forrásokkal.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="canonical" href="https://peakai.hu/blog/gumihotel-nyilvantartas-rendszam-szezon-elotti-ertesites/">
+<meta property="og:title" content="Hogyan tartsa nyilván egy gumiszerviz a gumihotelt rendszám szerint, és hogyan értesítse az ügyfeleket a szezon előtt?">
+<meta property="og:description" content="Mi kerüljön egy gumihotel-rekordba (rendszám, méret, profilmélység, DOT, polchely-kód), hogyan tárolják a szetteket, mikor és mit írjon a szezon előtti értesítő foglalási linkkel, és mennyit ér mindez. Modellszámítással, forrásokkal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://peakai.hu/blog/gumihotel-nyilvantartas-rendszam-szezon-elotti-ertesites/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:site_name" content="Peak AI">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="author" content="Dr. Révész Barnabás">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpolygon points='20,72 60,6 100,72' fill='%235DE8E2'/%3E%3Cpolygon points='0,72 28,32 56,72' fill='%235DE8E2' opacity='.55'/%3E%3Cpolygon points='62,72 90,38 118,72' fill='%235DE8E2' opacity='.75'/%3E%3Crect x='0' y='72' width='120' height='2' fill='%235DE8E2' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Hogyan tartsa nyilván egy gumiszerviz a gumihotelt rendszám szerint, és hogyan értesítse az ügyfeleket a szezon előtt?",
+   "description": "Mi kerüljön egy gumihotel-rekordba (rendszám, méret, profilmélység, DOT, polchely-kód), hogyan tárolják a szetteket, mikor és mit írjon a szezon előtti értesítő foglalási linkkel, és mennyit ér mindez. Modellszámítással, forrásokkal.",
+   "inLanguage": "hu-HU",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "image": "https://peakai.hu/assets/og/blog.png",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://peakai.hu/blog/gumihotel-nyilvantartas-rendszam-szezon-elotti-ertesites/"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Dr. Révész Barnabás",
+    "jobTitle": "alapító, Peak AI",
+    "email": "barnabas@peakai.hu"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Peak AI",
+    "url": "https://peakai.hu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Peak AI",
+     "item": "https://peakai.hu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://peakai.hu/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Gumihotel-nyilvántartás",
+     "item": "https://peakai.hu/blog/gumihotel-nyilvantartas-rendszam-szezon-elotti-ertesites/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mi kerüljön egy gumihotel-nyilvántartásba?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Szettenként egy rekord a rendszám alatt: méret, márka, felnis vagy felni nélküli, profilmélység kerekenként, gyártási idő (DOT), sérülések, polchely-kód, beadás dátuma és állapot (például Tárolva, Kikészítve, Felszerelve)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hogyan legyen megtalálható egy szett percek alatt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Egyértelmű polchely-kóddal (például sor–állvány–szint), amely a rekordban és a szetten lévő címkén is szerepel a rendszámmal együtt, és amely áthelyezéskor a rendszerben is változik."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mikor küldje ki a gumiszerviz a szezon előtti értesítőt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A csúcs előtt: ősszel október elején, mert a szezon jellemzően október közepén indul, tavasszal pedig akkor, amikor tartósan 7 °C fölé melegszik az idő. A levélben legyen benne a rendszám, a szett állapota és egy foglalási link."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kell-e hozzájárulás a szezon előtti e-mailhez?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ha a levél reklámot is tartalmaz (például akciós abroncsajánlatot), a Grt. 6. § (1) bekezdése szerint előzetes, kifejezett hozzájárulás kell hozzá. A legegyszerűbb, ha az ügyfél a gumihotel-átvételkor jelzi, hogy kér szezon előtti értesítést; a pontos szöveget érdemes szakemberrel egyeztetni."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mennyibe kerül a Peak AI-nál a foglaló és a gumihotel-nyilvántartás?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A foglaló rendszám- és szerelői megjegyzés mezővel, ütközésvédelemmel, visszaigazolással és emlékeztetővel a PEAK Booking csomagban van (59 000 Ft + áfa havonta). A gumihotel-nyilvántartás és a szezon előtti értesítő egyedi fejlesztés, előre egyeztetett áron. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, bármikor lemondható 30 napos felmondási idővel."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo logo-nav" href="/" aria-label="Peak AI">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img">
+        <g transform="translate(0,15)">
+          <polygon points="20,72 60,6 100,72" fill="#0B0E13"/>
+          <polygon points="0,72 28,32 56,72" fill="#0B0E13" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#0B0E13" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#0B0E13" opacity="0.9"/>
+        </g>
+        <text x="170" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#0B0E13">Peak</text>
+        <text x="354" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#1FAEA8"> AI</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="/#hogyan">Hogyan működik</a>
+      <a href="/#tudas">Mit tud</a>
+      <a href="/#csomagok">Csomagok</a>
+      <a href="/#kinek">Kinek</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/kalkulator/">Kalkulátor</a>
+    </div>
+    <a class="btn btn-sm" href="/#kapcsolat">Demót kérek</a>
+  </div>
+</nav>
+<article class="article">
+  <p class="breadcrumb"><a href="/">Peak AI</a> › <a href="/blog/">Blog</a> › Gumihotel-nyilvántartás</p>
+  <h1>Hogyan tartsa nyilván egy gumiszerviz a gumihotelt rendszám szerint, és hogyan értesítse az ügyfeleket a szezon előtt?</h1>
+  <p class="post-meta" style="margin:18px 0 30px">2026. december 7. · 8 perc olvasás</p>
+  <div class="answer">
+    <p class="post-meta">Rövid válasz</p>
+    <p><strong>Minden tárolt szett egy rekord legyen, a rendszám alatt</strong>: méret, márka, felnis vagy felni nélküli, profilmélység milliméterben, sérülések, és egy <strong>egyértelmű polchely-kód</strong> (például sor–állvány–szint), ugyanezzel a rendszámos címkével a szetten. A szezon előtt, még a csúcs előtt — ősszel október elején, tavasszal amikor tartósan 7 °C fölé melegszik az idő — menjen ki <strong>egy e-mail minden tárolt szett gazdájának</strong>: hol a szettje, milyen állapotban van, és egy foglalási link. Modellszámítás: 300 tárolt szettnél, nettó 12 000 Ft-os tárolási és 24 000 Ft-os szerelési díjjal, ha az ügyfelek 5%-a egy elkeveredett szett vagy elmaradt értesítés miatt máshová viszi az autóját, az évi kb. <strong>1 080 000 Ft nettó</strong> kiesés.</p>
+  </div>
+
+  <h2>Miért nem elég a füzet vagy a cetli a gumihotelben?</h2>
+  <p>Mert a gumihotel akkor okoz bajt, amikor a legkevesebb idő van: szezonban, amikor egy szettet perceken belül meg kell találni, és az ügyfél a pultnál várja.</p>
+  <p>A tárolás nem csak polc. Az ügyfél a szervizre bízza egy olyan szett abroncsát vagy kerekét, amely sokszor több százezer forintot ér, és fél évig nem látja. Ha a nyilvántartás egy füzet, egy Excel a pult gépén és egy filctollal írt cetli a gumin, három dolog romlik el rendszeresen:</p>
+  <ul>
+    <li><strong>Nem található a szett.</strong> Átrendezték a raktárat, a cetli leesett, a füzetben a név szerepel, de a rendszám nem.</li>
+    <li><strong>Elkeveredik a szett.</strong> Két hasonló méretű, azonos márkájú garnitúra egymás mellett, és az ügyfél a máséval megy haza.</li>
+    <li><strong>Senki nem szól előre.</strong> Az ügyfél csak a szezon közepén jut eszébe, hogy cserélni kellene, és akkor már nincs szabad időpont — vagy elviszi a szettet egy másik szervizbe.</li>
+  </ul>
+  <p>Az Economx 2024-es összeállításában a Marso személyabroncs-üzletágának vezetője szerint az őszi csereszezon október közepétől december közepéig tart, a flottás és lízingautóké pedig már szeptember végén elkezdődik. Ebben a két és fél hónapban minden keresgélés sorban álló ügyfél.</p>
+
+  <h2>Mi kerüljön egy gumihotel-rekordba?</h2>
+  <p>Minden, ami alapján a szettet egyértelműen azonosítani, megtalálni és a következő szezonban felszerelni lehet — rendszám szerint kereshetően.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Mező</th><th>Miért kell</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Rendszám</b> (és az ügyfél neve)</td><td>Ezzel keres a pult, ezzel jelentkezik az ügyfél, és ez köti össze a foglalással</td></tr>
+      <tr><td><b>Méret, márka, mintázat</b></td><td>A hasonló szettek ne keveredjenek; a szerelő előre kikészítheti</td></tr>
+      <tr><td><b>Felnis vagy felni nélküli, felni típusa</b></td><td>Más a szerelési idő, és más a tárolás módja</td></tr>
+      <tr><td><b>Profilmélység kerekenként (mm)</b></td><td>Ebből derül ki, kell-e a következő szezonban új abroncs</td></tr>
+      <tr><td><b>Gyártási hét/év (DOT-kód)</b></td><td>Az abroncs korát is látni kell, nem csak a kopását</td></tr>
+      <tr><td><b>Sérülések, megjegyzés</b></td><td>Oldalfali sérülés, javított defekt, zárócsavar-kulcs a szettel együtt</td></tr>
+      <tr><td><b>Polchely-kód</b></td><td>Például B-03-2: B sor, 3. állvány, 2. szint — ne „hátul, a bal sarokban”</td></tr>
+      <tr><td><b>Beadás dátuma, tárolási időszak</b></td><td>A számlázáshoz és ahhoz, hogy a szezon előtti értesítő kinek menjen</td></tr>
+      <tr><td><b>Állapot</b></td><td>Például: Tárolva → Kikészítve → Felszerelve / Kiadva</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A szetten lévő címke ugyanazt mutassa, mint a rekord: rendszám és polchely-kód, olvashatóan, minden keréken. Ha a polchely megváltozik, az a rendszerben is változzon, ne csak a valóságban.</p>
+  <p>A profilmélységnél érdemes kerekenként rögzíteni. A jogszabályi minimum 1,6 mm, az Ayvens 2026-os gumiabroncs-kisokosa szerint azonban nyári abroncsnál legalább 3 mm, télinél legalább 4 mm ajánlott. Ha a beadáskor felírják, hogy egy téli szett 4,5 mm-en jár, a következő szezon előtt az ügyfél időben megtudhatja, hogy ez már valószínűleg az utolsó tele — és a döntést nem a szerelőgép mellett kell meghoznia.</p>
+
+  <h2>Hogyan tárolják fizikailag a szetteket, hogy a nyilvántartás egyezzen a valósággal?</h2>
+  <p>Úgy, hogy a tárolás módja is rögzített szabály legyen, ne egyéni szokás: a felnis kerekek fektetve vagy akasztva, a felni nélküli abroncsok állítva.</p>
+  <p>A Continental magyar nyelvű tárolási útmutatója szerint az abroncsot hűvös, száraz, valamelyest szellőző helyen, közvetlen napfénytől védve kell tartani, oldószerektől, üzemanyagtól, kenőanyagoktól és ózont termelő villanymotoroktól (például kompresszortól) távol. A felnire szerelt kerekeket egymásra lehet fektetni vagy kampóra akasztani; a felni nélküli abroncsokat állítva érdemes tárolni, fektetve pedig nem szabad túl magasra halmozni, mert a súly deformálhatja őket, és kampóra akasztani sem szabad.</p>
+  <p>A nyilvántartás szempontjából ez azt jelenti, hogy a polchely-kódokat a tárolási módhoz kell tervezni: a felnis és a felni nélküli szetteknek legyen külön zónája, és a kód ezt is mutassa. Így a pult a rekordból azonnal látja, hová kell menni.</p>
+
+  <h2>Mikor és mit írjon a szerviz a szezon előtti értesítőben?</h2>
+  <p>Még a csúcs előtt, egyetlen e-mailben: hol a szett, milyen állapotú, és egy link, amellyel az ügyfél azonnal időpontot foglalhat.</p>
+  <p>Az időzítéshez jó kapaszkodó a Continental 7 °C-os szabálya: ha a hőmérséklet tartósan 7 °C alá csökken, a téli abroncs a jobb választás, ha fölé emelkedik, a nyári. Mivel a szezon október közepén indul, az őszi értesítőt érdemes október elején kiküldeni; a tavaszit pedig akkor, amikor az előrejelzés tartós enyhülést mutat. Aki előbb kap levelet, előbb foglal, és a szezon eleje egyenletesebben telik meg.</p>
+  <p>Egy jó szezon előtti levél tartalma:</p>
+  <ol>
+    <li><strong>Rendszám és a tárolt szett</strong> (méret, márka) — hogy az ügyfél lássa, róla van szó.</li>
+    <li><strong>Az állapot</strong>: a beadáskor mért profilmélység, és ha közel jár az ajánlott határhoz, egy mondat arról, hogy érdemes lehet új abroncsban gondolkodni.</li>
+    <li><strong>Foglalási link</strong>, amely a rendszámot és a munkatípust már kitöltve viszi a foglalóba — egy kattintás, nem telefonálás.</li>
+    <li><strong>Mit hozzon magával</strong>: például a zárócsavar-kulcsot, ha nála van.</li>
+  </ol>
+  <p>A foglalás után ugyanaz történik, mint bármely más időpontnál: e-mailes visszaigazolás, majd emlékeztető az időpont előtt, navigációs gombbal. Ha valaki mégsem ér rá, maga módosíthatja az időpontot. Hogy ez mennyit számít a meg nem jelenéseknél, azt a <a href="/blog/meg-nem-jelenesek-csokkentese-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">meg nem jelenésekről szóló cikkünk</a> írja le.</p>
+  <p><strong>Egy jogi szempont:</strong> a tárolt szettről és a csere időpontjáról szóló tájékoztatás más, mint a reklám. A gazdasági reklámtörvény (Grt.) 6. § (1) bekezdése szerint gazdasági reklámot e-mailben természetes személynek csak akkor lehet küldeni, ha ahhoz előzetesen egyértelműen és kifejezetten hozzájárult. Ha tehát a levélbe akciós abroncsajánlat is kerülne, ehhez hozzájárulás kell. A legegyszerűbb, ha a gumihotel-átvételkor az ügyfél aláírja, hogy szezon előtti értesítést kér, és a levél tartalma ehhez igazodik. A pontos szöveget érdemes adatvédelmi szakemberrel egyeztetni.</p>
+
+  <h2>Mennyit ér a rendezett gumihotel és az időben kiküldött értesítő?</h2>
+  <p>A gumihotel ügyfélmegtartó eszköz: aki a szettjét Önnél tárolja, évente kétszer visszajön — ha nem érte rossz élmény.</p>
+  <p class="note"><strong>Modellszámítás — mennyit kockáztat egy rendezetlen gumihotel?</strong> Feltevések: 300 tárolt szett; a tárolás díja nettó 12 000 Ft szezononként, a szerelésé nettó 24 000 Ft szettenként (az Economx 2024-es cikkében a Marso által közölt átlagos árak; az Ön árai ettől eltérhetnek); évente két szezon; az ügyfelek 5%-a, azaz 15 ügyfél egy elkeveredett vagy nehezen megtalált szett, illetve elmaradt értesítés miatt egy évre máshová viszi az autóját (az 5% szemléltető feltevés, nem mért adat). <br>
+  Egy ügyfél éves nettó bevétele: 2 × 12 000 + 2 × 24 000 = 72 000 Ft. 15 × 72 000 Ft = <strong>1 080 000 Ft nettó évente</strong>.</p>
+  <p class="note"><strong>Modellszámítás — a keresgélés és a telefonos körbehívás munkaideje.</strong> Feltevések: szettkiadásonként 5 perccel több idő megy el a keresésre, ha nincs polchely-kód (szemléltető feltevés); 300 szett, évente kétszer; a szezon előtti körbehívás ügyfelenként 3 perc; a munkaidő értéke a 2026-os minimálbér munkáltatói költségével kb. 2 096 Ft/óra (lásd <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">az AI és az alkalmazott recepciós költségét összevető cikkünket</a>). <br>
+  Keresés: 300 × 2 × 5 perc = 3 000 perc = 50 óra, kb. 104 800 Ft évente. Körbehívás: 300 × 3 perc × 2 szezon = 1 800 perc = 30 óra, kb. 62 900 Ft évente. Együtt kb. <strong>167 700 Ft munkaidő évente</strong>, amely e-mailes értesítővel és polchely-kódokkal nagyrészt megspórolható.</p>
+  <p>A nagyobb tétel tehát nem a munkaidő, hanem a megtartott ügyfél.</p>
+
+  <h2>Mi legyen azokkal, akik a levél után mégis telefonálnak?</h2>
+  <p>Ugyanoda kell kerülniük, ahová az online foglalók: ugyanabba a naptárba, rendszámmal és munkatípussal.</p>
+  <p>Mindig lesz, aki nem kattint, hanem telefonál — és szezonban éppen akkor, amikor mindenki szerel. Ha a hívást egy telefonos AI-asszisztens veszi fel néhány csörgés után, rendszámmal és munkatípussal foglal a naptárba, a gyakori kérdésekre (nyitvatartás, cím, mit hozzon) a megadott válaszokkal felel, és kérésre azonnal átkapcsol egy kollégához. Hogy ez havonta mennyibe kerül a percekkel együtt, azt <a href="/blog/ai-telefonos-recepcios-mennyibe-kerul/" style="color:var(--peak-accent-deep);text-decoration:none">az AI telefonos recepciós költségéről szóló cikkünkben</a> számoltuk végig.</p>
+
+  <h2>Hogyan építjük ezt meg, és mennyibe kerül?</h2>
+  <p>A foglalási oldal kész csomag, a gumihotel-nyilvántartás és a szezon előtti értesítő ráépülő egyedi fejlesztés, előre egyeztetett áron.</p>
+  <p>Ami ma is része a csomagnak: a Peak AI árlistája szerint a <strong>PEAK Booking (59 000 Ft + áfa havonta)</strong> saját domainen futó foglalót ad a gumiszerviz arculatában, rendszám- és szerelői megjegyzés mezővel, adatbázis-szintű ütközésvédelemmel, e-mailes visszaigazolással és automatikus emlékeztetővel, valamint pultos munkaállapot-táblát nyomtatható napi listával. Ez egy magyar gumiszerviznél élesben működik.</p>
+  <p>A gumihotel-nyilvántartást ugyanarra a logikára építjük, mint a <a href="/blog/flottas-abroncsok-nyomon-kovetese-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">flottás ügyfelek beérkező abroncsainak követését</a>: rendszám szerinti keresés, méret és márka, állapotok — itt <em>Tárolva → Kikészítve → Felszerelve</em> —, plusz polchely-kód és profilmélység. A szezon előtti levelet a rendszer a rekordokból állítja össze, és a foglalási link a rendszámmal együtt viszi az ügyfelet a foglalóba. Ez egyedi fejlesztés: a feladat megismerése után előre egyeztetett áron dolgozunk, nem óradíjban.</p>
+  <p>Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és a szolgáltatás bármikor lemondható, 30 napos felmondási idővel.</p>
+
+  <h2>Gyakori kérdések</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Mi kerüljön egy gumihotel-nyilvántartásba?</h3>
+      <p>Szettenként egy rekord a rendszám alatt: méret, márka, felnis vagy felni nélküli, profilmélység kerekenként, gyártási idő (DOT), sérülések, polchely-kód, beadás dátuma és állapot (például Tárolva, Kikészítve, Felszerelve).</p>
+    </div>
+    <div class="faq-item">
+      <h3>Hogyan legyen megtalálható egy szett percek alatt?</h3>
+      <p>Egyértelmű polchely-kóddal (például sor–állvány–szint), amely a rekordban és a szetten lévő címkén is szerepel a rendszámmal együtt, és amely áthelyezéskor a rendszerben is változik.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mikor küldje ki a gumiszerviz a szezon előtti értesítőt?</h3>
+      <p>A csúcs előtt: ősszel október elején, mert a szezon jellemzően október közepén indul, tavasszal pedig akkor, amikor tartósan 7 °C fölé melegszik az idő. A levélben legyen benne a rendszám, a szett állapota és egy foglalási link.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kell-e hozzájárulás a szezon előtti e-mailhez?</h3>
+      <p>Ha a levél reklámot is tartalmaz (például akciós abroncsajánlatot), a Grt. 6. § (1) bekezdése szerint előzetes, kifejezett hozzájárulás kell hozzá. A legegyszerűbb, ha az ügyfél a gumihotel-átvételkor jelzi, hogy kér szezon előtti értesítést; a pontos szöveget érdemes szakemberrel egyeztetni.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mennyibe kerül a Peak AI-nál a foglaló és a gumihotel-nyilvántartás?</h3>
+      <p>A foglaló rendszám- és szerelői megjegyzés mezővel, ütközésvédelemmel, visszaigazolással és emlékeztetővel a PEAK Booking csomagban van (59 000 Ft + áfa havonta). A gumihotel-nyilvántartás és a szezon előtti értesítő egyedi fejlesztés, előre egyeztetett áron. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, bármikor lemondható 30 napos felmondási idővel.</p>
+    </div>
+  </div>
+  <h2>Források</h2>
+  <ul class="note" style="padding-left:20px">
+    <li>Economx: <a href="https://www.economx.hu/gazdasag/2024/10/17/gumicsere-teli-gumi-szereles-gumihotel-798105/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Gumicsere-szezon: erre figyeljen, ha biztonságban akar lenni</a> (2024. október 17.) — Marso: abroncshotel nettó 12 000 Ft; 17–18 colos szett szerelése kb. 24 000 Ft nettó; a szezon október közepétől december közepéig, flottás és lízingautóknál szeptember végétől.</li>
+    <li>Continental: <a href="https://www.continental-tires.com/hu/hu/tire-knowledge/storing-tires/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Abroncsápolás és -karbantartás: abroncsok tárolása</a> — hűvös, száraz, sötét hely; felnis kerék fektetve vagy akasztva, felni nélküli abroncs állítva.</li>
+    <li>Continental: <a href="https://www.continental-tires.com/hu/hu/tire-knowledge/summer-or-winter-tires/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Abroncscsere és -felszerelés</a> — 7 °C alatt téli, fölötte nyári abroncs.</li>
+    <li>Ayvens Magyarország: <a href="https://www.ayvens.com/hu-hu/rolunk/hirek/trendek/gumiabroncs-kisokos/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Gumiabroncs-kisokos</a> (2026. július 30.) — 1,6 mm jogszabályi minimum; ajánlott 3 mm (nyári) és 4 mm (téli).</li>
+    <li>Nemzeti Jogszabálytár: <a href="https://njt.jog.gov.hu/jogszabaly/2008-48-00-00" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">2008. évi XLVIII. törvény (Grt.)</a> — 6. § (1): gazdasági reklám e-mailben csak előzetes, kifejezett hozzájárulással.</li>
+    <li>Peak AI: <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">AI recepciós vs. alkalmazott recepciós</a> — 2026-os minimálbéres munkáltatói költség (364 764 Ft/hó).</li>
+    <li>Peak AI árlista: <a href="/#csomagok" style="color:var(--peak-accent-deep);text-decoration:none">Csomagok</a> (2026. decemberi állapot).</li>
+  </ul>
+
+
+    <div class="author">
+      <div class="author-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Peak AI">
+          <polygon points="20,72 60,6 100,72" fill="#1FAEA8"/>
+          <polygon points="0,72 28,32 56,72" fill="#1FAEA8" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#1FAEA8" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#1FAEA8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Dr. Révész Barnabás</h4>
+        <p>
+          A Peak AI alapítója és ügyvezetője. Magyar nyelvű AI telefonos asszisztenseket,
+          foglalórendszereket és egyedi fejlesztéseket épít kis- és középvállalkozásoknak.
+          <a href="mailto:barnabas@peakai.hu" style="color:var(--peak-accent-deep);text-decoration:none">barnabas@peakai.hu</a>
+        </p>
+      </div>
+    </div>
+</article>
+  <div class="next-up">
+    <p class="post-meta">Következő cikk</p>
+    <a class="post-card" href="/blog/online-foglalorendszer-gumiszerviz-melyik-kell-mennyibe-kerul/">
+      <h2>Milyen online foglalórendszer kell egy gumiszerviznek, és mennyibe kerül?</h2>
+      <p>Rendszám, munkatípus, emelőnkénti kapacitás, ütközésvédelem, napi lista: mit tudjon egy gumiszerviz foglalója, 10 kérdés a szolgáltatónak, éves költség és megtérülési modellszámítás.</p>
+      <span class="post-more">Elolvasom →</span>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="cta on-dark">
+      <h2>Nézzük meg élőben, az Ön cégére szabva.</h2>
+      <p>
+        Megmutatjuk, hogyan hangzana az asszisztens az Ön vállalkozásának nevében, és
+        közben látja, ahogy a lefoglalt időpont megjelenik a naptárban. 10 perc az egész,
+        döntés és szerződés nélkül.
+      </p>
+      <a class="btn" href="/#kapcsolat">Kérek egy demót</a>
+    </div>
+  </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo logo-foot" href="/" aria-label="Peak AI — Reach higher ground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img">
+            <g transform="translate(0,20)">
+              <polygon points="20,72 60,6 100,72" fill="#5DE8E2"/>
+              <polygon points="0,72 28,32 56,72" fill="#5DE8E2" opacity="0.55"/>
+              <polygon points="62,72 90,38 118,72" fill="#5DE8E2" opacity="0.75"/>
+              <rect x="0" y="72" width="120" height="2" fill="#5DE8E2" opacity="0.9"/>
+            </g>
+            <text x="170" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#F4F6FA">Peak</text>
+            <text x="354" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#5DE8E2"> AI</text>
+            <line x1="170" y1="115" x2="220" y2="115" stroke="#5DE8E2" stroke-width="2"/>
+            <text x="232" y="121" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="3" fill="#A8B1BD">REACH HIGHER GROUND</text>
+          </svg>
+        </a>
+        <p style="margin:20px 0 0;color:var(--peak-mist)">AI telefonos asszisztens<br>kis- és középvállalkozásoknak.</p>
+      </div>
+      <div>
+        <span class="foot-h">Kapcsolat</span>
+        <p style="margin:0">
+          <a href="mailto:barnabas@peakai.hu">barnabas@peakai.hu</a><br>
+          Magyarország
+        </p>
+      </div>
+      <div>
+        <span class="foot-h">Oldalak</span>
+        <p style="margin:0">
+          <a href="/#hogyan">Hogyan működik</a><br>
+          <a href="/#csomagok">Csomagok</a><br>
+          <a href="/blog/">Blog</a><br>
+          <a href="/#kapcsolat">Kapcsolat</a>
+        </p>
+      </div>
+    </div>
+    <p class="tiny">
+      © 2026 Peak AI ·
+      A bruttó árak 27% áfával számolva, tájékoztató jelleggel. ·
+      A mintaszámítások szemléltető modellek, nem konkrét vállalkozás mért adatai.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
