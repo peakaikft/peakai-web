@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/consent.js" defer></script>
+<title>Hogyan foglaljon időpontot a gumiszerviz telefonon, ha mindenki szerel? | Peak AI</title>
+<meta name="description" content="Hány csörgés után vegye át a hívást a telefonos AI-asszisztens, hogyan állítsa be az átirányítást a meglévő számon, mit kérdezzen (rendszám, munkatípus), mikor kapcsoljon át, és mennyibe kerül egy szezonhónapban. Modellszámítással, forrásokkal.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="canonical" href="https://peakai.hu/blog/telefonos-idopontfoglalas-gumiszerviz-ha-mindenki-szerel/">
+<meta property="og:title" content="Hogyan foglaljon időpontot a gumiszerviz telefonon, ha mindenki szerel?">
+<meta property="og:description" content="Hány csörgés után vegye át a hívást a telefonos AI-asszisztens, hogyan állítsa be az átirányítást a meglévő számon, mit kérdezzen (rendszám, munkatípus), mikor kapcsoljon át, és mennyibe kerül egy szezonhónapban. Modellszámítással, forrásokkal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://peakai.hu/blog/telefonos-idopontfoglalas-gumiszerviz-ha-mindenki-szerel/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:site_name" content="Peak AI">
+<meta property="article:published_time" content="2026-12-09">
+<meta name="author" content="Dr. Révész Barnabás">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpolygon points='20,72 60,6 100,72' fill='%235DE8E2'/%3E%3Cpolygon points='0,72 28,32 56,72' fill='%235DE8E2' opacity='.55'/%3E%3Cpolygon points='62,72 90,38 118,72' fill='%235DE8E2' opacity='.75'/%3E%3Crect x='0' y='72' width='120' height='2' fill='%235DE8E2' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Hogyan foglaljon időpontot a gumiszerviz telefonon, ha mindenki szerel?",
+   "description": "Hány csörgés után vegye át a hívást a telefonos AI-asszisztens, hogyan állítsa be az átirányítást a meglévő számon, mit kérdezzen (rendszám, munkatípus), mikor kapcsoljon át, és mennyibe kerül egy szezonhónapban. Modellszámítással, forrásokkal.",
+   "inLanguage": "hu-HU",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "image": "https://peakai.hu/assets/og/blog.png",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://peakai.hu/blog/telefonos-idopontfoglalas-gumiszerviz-ha-mindenki-szerel/"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Dr. Révész Barnabás",
+    "jobTitle": "alapító, Peak AI",
+    "email": "barnabas@peakai.hu"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Peak AI",
+    "url": "https://peakai.hu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Peak AI",
+     "item": "https://peakai.hu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://peakai.hu/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Telefonos foglalás, amikor mindenki szerel",
+     "item": "https://peakai.hu/blog/telefonos-idopontfoglalas-gumiszerviz-ha-mindenki-szerel/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Hány csörgés után vegye át a hívást a telefonos AI-asszisztens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Jó kiindulópont a 3 csörgés, azaz kb. 15 másodperc. A magyar kicsengési ütem szerint egy csörgés kb. 5 másodperc, a „ha nem válaszol” átirányítás időzítője pedig a mobilszabvány szerint 5 és 30 másodperc között, 5 másodperces lépésekben állítható."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Megmarad-e a gumiszerviz meglévő telefonszáma?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Igen. A céges szám nem változik, csak feltételes hívásátirányítás kerül rá: ha senki nem veszi fel, vagy foglalt a vonal, a hívás az asszisztenshez megy. Ha a pultos felveszi, minden a régi módon működik."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mit kérdez az asszisztens egy gumicsere-foglalásnál?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rendszámot, munkatípust (például szezonális csere, defekt, centírozás), azt, hogy felnis vagy felni nélküli-e a szett, nevet, visszahívható számot, és ha az ügyfél kér, e-mail-címet a visszaigazoláshoz. Ezután két konkrét szabad időpontot ajánl fel a naptárból."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Nem foglal-e két ügyfelet ugyanarra az időpontra?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nem, ha ugyanabba a naptárba foglal, mint a pult és a weboldal, és a rendszerben adatbázis-szintű ütközésvédelem van: egy időpontot akkor sem ad ki kétszer, ha egyszerre több helyről érkezik foglalás."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Át tud-e kapcsolni egy kollégához?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Igen, ha a hívó kéri, azonnal átkapcsol. Ha a kolléga sem tudja felvenni, a hívás visszahívási kérésként kerül a pult listájára névvel, rendszámmal és a hívás okával."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mennyibe kerül ez a Peak AI-nál?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A PEAK AI Reception csomag 179 000 Ft + áfa havonta, 300 perc hangkerettel, a kereten felül 120 Ft + áfa percenként. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és bármikor lemondható 30 napos felmondási idővel. A telefonszolgáltató esetleges átirányítási díja nincs benne."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo logo-nav" href="/" aria-label="Peak AI">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img">
+        <g transform="translate(0,15)">
+          <polygon points="20,72 60,6 100,72" fill="#0B0E13"/>
+          <polygon points="0,72 28,32 56,72" fill="#0B0E13" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#0B0E13" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#0B0E13" opacity="0.9"/>
+        </g>
+        <text x="170" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#0B0E13">Peak</text>
+        <text x="354" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#1FAEA8"> AI</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="/#hogyan">Hogyan működik</a>
+      <a href="/#tudas">Mit tud</a>
+      <a href="/#csomagok">Csomagok</a>
+      <a href="/#kinek">Kinek</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/kalkulator/">Kalkulátor</a>
+    </div>
+    <a class="btn btn-sm" href="/#kapcsolat">Demót kérek</a>
+  </div>
+</nav>
+<article class="article">
+  <p class="breadcrumb"><a href="/">Peak AI</a> › <a href="/blog/">Blog</a> › Telefonos foglalás, amikor mindenki szerel</p>
+  <h1>Hogyan foglaljon időpontot a gumiszerviz telefonon, ha mindenki szerel?</h1>
+  <p class="post-meta" style="margin:18px 0 30px">2026. december 9. · 8 perc olvasás</p>
+  <div class="answer">
+    <p class="post-meta">Rövid válasz</p>
+    <p>Úgy, hogy a nem fogadott hívás ne üzenetrögzítőre menjen, hanem <strong>3–4 csörgés (kb. 15–20 másodperc) után egy telefonos AI-asszisztens vegye át</strong>, amely <strong>rendszámmal és munkatípussal közvetlenül a foglalási naptárba foglal</strong>, a gyakori kérdésekre a szerviz által megadott válaszokkal felel, és kérésre azonnal átkapcsol egy kollégához. Ehhez a céges számon „ha nem válaszol” típusú hívásátirányítást kell beállítani; a pult a hívás után összefoglalót és visszahívási listát lát. A Peak AI-nál ez a PEAK AI Reception csomag: 179 000 Ft + áfa havonta, 300 perc hangkerettel, a kereten felül 120 Ft + áfa percenként.</p>
+  </div>
+
+  <h2>Miért nem veszi fel senki a telefont nyitvatartás alatt egy gumiszervizben?</h2>
+  <p>Mert a gumiszervizben a telefont ugyanazok veszik fel, akik szerelnek — és szerelés közben nem lehet kesztyűt levenni, kereket letenni, majd naptárat keresni minden csörgésre.</p>
+  <p>A legtöbb kis és közepes gumiszervizben nincs külön recepciós. A pultnál álló kolléga egyszerre fogad ügyfelet, számláz, kiadja a tárolt szettet, és közben cseng a telefon. Szezonban ez megsokszorozódik: a Formula.hu 2025-ös cikke szerint szezonváltáskor „szinte minden műhely teltházas, és akár heteket is várni kell egy szabad időpontra”. Aki ilyenkor telefonál, és senki nem veszi fel, nem vár napokig — felhívja a következő szervizt a térképen.</p>
+  <p>A probléma tehát nem az, hogy rossz a csapat, hanem az, hogy <strong>a telefon és a szerelés ugyanazokat a kezeket kéri ugyanabban a percben</strong>. A megoldás nem az, hogy a szerelő gyorsabban rohanjon a telefonhoz, hanem az, hogy a hívás ne vesszen el, ha nem tud odaérni.</p>
+  <p>Arról, hogy zárás után és hétvégén mit csináljon ugyanez az asszisztens, <a href="/blog/telefonos-ai-asszisztens-zaras-utan-hetvegen-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">külön cikkben</a> írtunk. Ez a cikk a nyitvatartás alatti helyzetről szól: amikor nyitva van a szerviz, de mindenki dolgozik.</p>
+
+  <h2>Hány csörgés után vegye át az asszisztens a hívást?</h2>
+  <p>A legtöbb gumiszerviznek 3–4 csörgés, azaz kb. 15–20 másodperc a jó kiindulópont: ennyi idő alatt a pultos fel tudja venni, ha ráér, de a hívó még nem teszi le.</p>
+  <p>Az ITU nemzetközi hangjelzés-jegyzéke szerint a magyar kicsengési hang ütemezése 1,25 másodperc hang és 3,75 másodperc szünet, vagyis <strong>egy csörgés nagyjából 5 másodperc</strong>. A mobilhálózatok hívásátirányítási szabványa (3GPP TS 22.082) szerint a „ha nem válaszol” átirányítás időzítője <strong>5 és 30 másodperc között, 5 másodperces lépésekben</strong> állítható. A kettőből egyszerű táblázat jön ki:</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Időzítés</th><th>Kb. hány csörgés</th><th>Mikor jó</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>10 mp</b></td><td>2</td><td>Szezoncsúcsban, ha a pultnál szinte soha nem érnek rá felvenni</td></tr>
+      <tr><td><b>15 mp</b></td><td>3</td><td>Jó alapbeállítás: aki ráér, felveszi, a többit az asszisztens viszi</td></tr>
+      <tr><td><b>20 mp</b></td><td>4</td><td>Szezonon kívül, amikor a pult többnyire el tudja érni a telefont</td></tr>
+      <tr><td><b>25–30 mp</b></td><td>5–6</td><td>Ritkán indokolt: ennyi csörgés alatt sok hívó már leteszi</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A pontos számot nem kell elsőre eltalálni. Érdemes 15 másodperccel indulni, és két hét után a hívásösszefoglalókból megnézni, hány hívást vett át az asszisztens olyankor, amikor a pult szabad lett volna — ha sokat, lehet hosszabb az időzítés; ha a hívók sokszor letették, mielőtt átvette, rövidebb.</p>
+
+  <h2>Hogyan kell beállítani az átirányítást a gumiszerviz meglévő számán?</h2>
+  <p>A céges szám marad, csak egy feltételes hívásátirányítás kerül rá: ha a hívást az időzítő lejártáig senki nem veszi fel, vagy a vonal foglalt, a hívás az asszisztenshez megy.</p>
+  <p>Mobil céges számnál ez a szabványos GSM-kódokkal is beállítható: a „nincs válasz” átirányítás kódja <strong>**61*[az asszisztens száma]*11*15#</strong> (a végén a másodperc), a „foglalt” esetté <strong>**67*[az asszisztens száma]*11#</strong>, a kikapcsolásé <strong>##61#</strong>, illetve <strong>##67#</strong>. Vezetékes vagy felhős alközpontos számnál ugyanezt a szolgáltató felületén vagy ügyfélszolgálatán lehet kérni. Mindkét esetben érdemes előtte megkérdezni a szolgáltatót, felszámol-e díjat az átirányított hívásokért — ez a Peak AI havidíjában nincs benne.</p>
+  <p>Beállítás után három próbahívás elég:</p>
+  <ol>
+    <li><strong>Nem veszi fel senki</strong> — kb. 3 csörgés után az asszisztens jelentkezik a szerviz nevében?</li>
+    <li><strong>Foglalt a vonal</strong> — a második hívó is az asszisztenshez kerül, nem foglalt jelzést hall?</li>
+    <li><strong>A pultos felveszi</strong> — ilyenkor a hívás nem megy tovább, minden a régi módon működik.</li>
+  </ol>
+  <p>A „foglalt” esetet sokan kihagyják, pedig szezonban ez a gyakoribb: a pultos éppen beszél valakivel, és közben két másik hívó is próbálkozik.</p>
+
+  <h2>Mit kérdezzen az asszisztens, hogy a foglalás tényleg használható legyen?</h2>
+  <p>Pontosan annyit, amennyiből a szerelő reggel tudja, mi jön: rendszámot, munkatípust, és ha kell, a szett adatait — többet nem.</p>
+  <p>Egy telefonos foglalás akkor jó, ha a pultnak utána semmit nem kell visszakérdeznie. Gumiszerviznél ez jellemzően ennyi:</p>
+  <ul>
+    <li><strong>Rendszám</strong> — ez köti össze a foglalást a korábbi munkákkal és a gumihotelben tárolt szettel.</li>
+    <li><strong>Munkatípus</strong> — szezonális csere, defektjavítás, centírozás, új abroncs felszerelése, tárolt szett kiadása. Ebből tudja a rendszer, mennyi idő kell, és melyik sávba fér.</li>
+    <li><strong>Felnis vagy felni nélküli szett</strong>, és ha az ügyfél tudja, a méret — mert más a szerelési idő.</li>
+    <li><strong>Név és visszahívható szám</strong> — a hívó száma általában eleve látszik, az asszisztens csak megerősíti.</li>
+    <li><strong>E-mail-cím</strong> a visszaigazoláshoz és az emlékeztetőhöz, ha az ügyfél kér.</li>
+    <li><strong>Szerelői megjegyzés</strong> — például „zárócsavar-kulcs a kesztyűtartóban” vagy „rezeg 100 felett”.</li>
+  </ul>
+  <p class="note"><strong>Így hangzik egy foglalás (minta, nem valós hívás):</strong> „Jó napot, gumicserére szeretnék időpontot.” — „Szívesen. Mi a rendszáma?” — „ABC-123.” — „Köszönöm. Felnis szettet hoz, vagy szerelni is kell?” — „Felnis, a téliek.” — „Csütörtökön 8:30-kor vagy pénteken 14:00-kor van szabad időpont. Melyik legyen?” — „Csütörtök.” — „Rögzítettem: csütörtök 8:30, ABC-123, felnis téli szett cseréje. E-mailben is kér visszaigazolást?”</p>
+  <p>A lényeg, hogy az asszisztens <strong>két konkrét időpontot ajánl fel</strong>, nem azt kérdezi, mikor érne rá az ügyfél. Így rövidebb a hívás, kevesebb percet használ, és a foglalás a szerviz kapacitásához igazodik, nem fordítva.</p>
+
+  <h2>Honnan tudja az asszisztens, melyik időpont szabad?</h2>
+  <p>Onnan, hogy ugyanabba a naptárba foglal, amelybe a pult és a weboldal is — nincs külön „telefonos naptár”, amit később át kell vezetni.</p>
+  <p>Ez a telefonos foglalás legfontosabb feltétele. Ha az asszisztens egy listába írja a kéréseket, és valakinek utána kézzel kell beírnia őket a naptárba, akkor csak áthelyeztük a munkát, nem levettük. Ha viszont közvetlenül a foglalási rendszerbe ír, akkor:</p>
+  <ul>
+    <li>a munkatípus alapján tudja, mennyi idő kell, és csak olyan sávot ajánl, ahová belefér;</li>
+    <li><strong>adatbázis-szintű ütközésvédelem</strong> miatt ugyanazt az időpontot akkor sem adja ki kétszer, ha közben a pult vagy egy weboldalas foglaló is éppen arra a sávra kattint;</li>
+    <li>ha a kért napra nincs hely, a legközelebbi szabad időpontokat ajánlja, és ha az ügyfélnek egyik sem jó, visszahívást rögzít.</li>
+  </ul>
+  <p>A foglalás után az ügyfél e-mailes visszaigazolást kap, az időpont előtt pedig automatikus emlékeztetőt navigációs gombbal. Ha mégsem ér rá, maga módosíthatja az időpontot, így a lemondott hely visszakerül a naptárba.</p>
+
+  <h2>Mikor kapcsoljon át az asszisztens egy kollégához?</h2>
+  <p>Mindig, ha a hívó kéri, és minden olyan esetben, amelyről előre megállapodtak, hogy ember döntsön — a többit foglalja vagy rögzítse.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Helyzet</th><th>Mit csináljon</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Szabványos csere, defekt, centírozás</td><td>Foglaljon a naptárba</td></tr>
+      <tr><td>Nyitvatartás, cím, mit hozzon, listaár</td><td>Feleljen a megadott válaszokkal</td></tr>
+      <tr><td>„Hadd beszéljek valakivel”</td><td>Azonnal kapcsoljon át</td></tr>
+      <tr><td>Egyedi árajánlat, diagnózis, panasz</td><td>Kapcsoljon át, vagy ha senki nem veszi fel, rögzítsen visszahívást az okkal együtt</td></tr>
+      <tr><td>Flottás vagy céges ügyfél különleges kéréssel</td><td>Rögzítsen visszahívást, a partnercég nevével</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Az asszisztens a megadott listaárakat elmondhatja, de egyedi árajánlatot nem ad. Ez szándékos: az árat a szerviz határozza meg, nem a gép találja ki hívás közben. Ha az átkapcsolt hívást a kolléga sem tudja felvenni, a hívás nem vész el — visszahívási kérésként kerül a pult listájára, névvel, rendszámmal és a hívás okával.</p>
+
+  <h2>Mit lát a pult a hívás után?</h2>
+  <p>Minden hívásról egy rövid összefoglalót, a foglalásokat a naptárban, a nem lezárt ügyeket pedig egy visszahívási listán — nem kell felvételeket visszahallgatni.</p>
+  <p>A telefonon lefoglalt időpont ugyanúgy megjelenik a pultos munkaállapot-táblán és a nyomtatható napi listán, mint a weboldalon vagy a pultnál rögzített. Hogy reggel mi kerüljön erre a listára, azt <a href="/blog/gumiszerviz-napi-munkalista-reggel/" style="color:var(--peak-accent-deep);text-decoration:none">a gumiszerviz napi munkalistájáról szóló cikkünkben</a> írtuk le részletesen. A visszahívási listát érdemes naponta kétszer — délben és zárás előtt — végignézni, mert szezonban egy fél napig váró visszahívás már elveszett ügyfelet jelenthet.</p>
+  <p>Ezt építjük, és egy magyar gumiszerviznél élesben működik: a nem fogadott hívást néhány csörgés után az asszisztens veszi át, rendszámmal és munkatípussal ugyanabba a naptárba foglal, a gyakori kérdésekre a megadott válaszokkal felel, és kolléga kérésére azonnal átkapcsol.</p>
+
+  <h2>Mennyibe kerül, és mennyit ér egy szezonhónapban?</h2>
+  <p>A PEAK AI Reception 179 000 Ft + áfa havonta 300 perccel; modellszámításunkban egy szezonhónap a perctúllépéssel együtt 209 000 Ft + áfa, ami nagyjából 17 megmentett gumicserénél térül meg.</p>
+  <p>A csomag tartalma a Peak AI árlistája szerint: a foglalási rendszer minden eleme (rendszám- és szerelői megjegyzés mező, ütközésvédelem, visszaigazolás, emlékeztető, munkaállapot-tábla) és a telefonos AI-asszisztens havi 300 perccel; a kereten felül 120 Ft + áfa percenként, a következő hónap elején külön tételként. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és a szolgáltatás bármikor lemondható, 30 napos felmondási idővel. Az árazás részleteit és a többi szolgáltató árazási modelljeit <a href="/blog/ai-telefonos-recepcios-mennyibe-kerul/" style="color:var(--peak-accent-deep);text-decoration:none">az AI telefonos recepciós költségéről szóló cikkünk</a> veti össze.</p>
+  <p class="note"><strong>Modellszámítás — percfogyasztás egy szezonhónapban.</strong> Feltevések: az asszisztens munkanaponként 10 hívást vesz át (szemléltető feltevés), egy hívás átlagosan 2,5 perc, a hónapban 22 munkanap van. 10 × 2,5 × 22 = 550 perc. A 300 perces kereten felül 250 perc × 120 Ft = 30 000 Ft + áfa. A hónap költsége: 179 000 + 30 000 = <strong>209 000 Ft + áfa</strong>. Szezonon kívül, napi 4 átvett hívással: 4 × 2,5 × 22 = 220 perc, ez belefér a keretbe, a költség 179 000 Ft + áfa.</p>
+  <p class="note"><strong>Modellszámítás — mennyi árbevétel múlhat a fel nem vett hívásokon?</strong> Feltevések: szezonban munkanaponként 10 hívást nem tud senki felvenni; ezek 30%-a, azaz 3 hívás olyan gumicsere lett volna, amelyet a hívó végül máshol foglal le (a 30% szemléltető feltevés, nem mért adat); a csere ára a JóSzaki 2026-os árösszesítője szerint személyautónál átlagosan 16 000 Ft, ez áfa nélkül kb. 12 598 Ft; a szezoncsúcs 20 munkanap. 3 × 12 598 = 37 795 Ft nettó árbevétel naponta, 20 napra <strong>kb. 756 000 Ft nettó</strong>. Ez árbevétel, nem nyereség. Megtérülés: 209 000 ÷ 12 598 ≈ 16,6, vagyis <strong>kb. 17 megmentett csere egy szezonhónapban</strong> fedezi a díjat — munkanaponként egynél kevesebb.</p>
+  <p>Az összevetéshez: egy kolléga, aki csak a telefont veszi fel, minimálbéren is havi 364 764 Ft munkáltatói költség, és ő sem tud egyszerre két hívást fogadni. Ennek a részletes számítását és azt, hogy hol az a határ, ahol az alkalmazott a jobb választás, <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">az AI és az alkalmazott recepciós költségét összehasonlító cikkünkben</a> találja.</p>
+  <p>Ha a saját számaival szeretné kiszámolni, a <a href="/kalkulator/" style="color:var(--peak-accent-deep);text-decoration:none">kalkulátorunk</a> a nyitvatartási napokból, a napi elveszett hívások számából és egy munka átlagos fedezetéből becsli meg, mennyi havi fedezet múlik a fel nem vett hívásokon.</p>
+
+  <h2>Gyakori kérdések</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Hány csörgés után vegye át a hívást a telefonos AI-asszisztens?</h3>
+      <p>Jó kiindulópont a 3 csörgés, azaz kb. 15 másodperc. A magyar kicsengési ütem szerint egy csörgés kb. 5 másodperc, a „ha nem válaszol” átirányítás időzítője pedig a mobilszabvány szerint 5 és 30 másodperc között, 5 másodperces lépésekben állítható.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Megmarad-e a gumiszerviz meglévő telefonszáma?</h3>
+      <p>Igen. A céges szám nem változik, csak feltételes hívásátirányítás kerül rá: ha senki nem veszi fel, vagy foglalt a vonal, a hívás az asszisztenshez megy. Ha a pultos felveszi, minden a régi módon működik.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mit kérdez az asszisztens egy gumicsere-foglalásnál?</h3>
+      <p>Rendszámot, munkatípust (például szezonális csere, defekt, centírozás), azt, hogy felnis vagy felni nélküli-e a szett, nevet, visszahívható számot, és ha az ügyfél kér, e-mail-címet a visszaigazoláshoz. Ezután két konkrét szabad időpontot ajánl fel a naptárból.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Nem foglal-e két ügyfelet ugyanarra az időpontra?</h3>
+      <p>Nem, ha ugyanabba a naptárba foglal, mint a pult és a weboldal, és a rendszerben adatbázis-szintű ütközésvédelem van: egy időpontot akkor sem ad ki kétszer, ha egyszerre több helyről érkezik foglalás.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Át tud-e kapcsolni egy kollégához?</h3>
+      <p>Igen, ha a hívó kéri, azonnal átkapcsol. Ha a kolléga sem tudja felvenni, a hívás visszahívási kérésként kerül a pult listájára névvel, rendszámmal és a hívás okával.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mennyibe kerül ez a Peak AI-nál?</h3>
+      <p>A PEAK AI Reception csomag 179 000 Ft + áfa havonta, 300 perc hangkerettel, a kereten felül 120 Ft + áfa percenként. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és bármikor lemondható 30 napos felmondási idővel. A telefonszolgáltató esetleges átirányítási díja nincs benne.</p>
+    </div>
+  </div>
+  <h2>Források</h2>
+  <ul class="note" style="padding-left:20px">
+    <li>ITU: <a href="https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.180-2010-PDF-E.pdf" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Various tones used in national networks (ITU-T E.180 melléklet, 2010)</a> — Magyarország: kicsengési hang 425 Hz, 1,25 mp hang, 3,75 mp szünet.</li>
+    <li>3GPP TS 22.082: <a href="https://itecspec.com/spec/3gpp-22-082-3-call-forwarding-on-no-reply" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Call Forwarding on No Reply</a> — a „ha nem válaszol” időzítő 5 és 30 másodperc között, 5 másodperces lépésekben; ha nincs beállítva, a szolgáltató alapértéke érvényes.</li>
+    <li>Seasoft: <a href="https://www.seasoft.hu/hasznos/" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Telefonbeállítások</a> — a hívásátirányítás szabványos kódjai (**61*, **62*, **67*, kikapcsolás ##61#).</li>
+    <li>Formula.hu: <a href="https://formula.hu/egyeb/2025/10/16/nincs-szabad-idopont-a-gumisnal-gumicsere-haznal-is-megoldhato" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Nincs szabad időpont a gumisnál</a> (2025. október 16.) — szezonváltáskor teltházas műhelyek, akár hetes várakozás.</li>
+    <li>JóSzaki: <a href="https://joszaki.hu/arak/gumicsere" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Gumicsere árak 2026</a> — komplett garnitúra csere szereléssel, centírozással (személyautó, 4 db, 15–16") 14 000–18 000 Ft, átlag 16 000 Ft.</li>
+    <li>Forvis Mazars: <a href="https://www.forvismazars.com/hu/hu/hirek/tudastar/minimalber-2026-brutto-es-netto-oesszegek" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">A minimálbér és garantált bérminimum változása 2026-ban</a> — 322 800 Ft bruttó minimálbér, 13% szocho (munkáltatói költség: 364 764 Ft/hó).</li>
+    <li>Peak AI árlista: <a href="/#csomagok" style="color:var(--peak-accent-deep);text-decoration:none">Csomagok</a> (2026. decemberi állapot).</li>
+  </ul>
+
+    <div class="author">
+      <div class="author-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Peak AI">
+          <polygon points="20,72 60,6 100,72" fill="#1FAEA8"/>
+          <polygon points="0,72 28,32 56,72" fill="#1FAEA8" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#1FAEA8" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#1FAEA8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Dr. Révész Barnabás</h4>
+        <p>
+          A Peak AI alapítója és ügyvezetője. Magyar nyelvű AI telefonos asszisztenseket,
+          foglalórendszereket és egyedi fejlesztéseket épít kis- és középvállalkozásoknak.
+          <a href="mailto:barnabas@peakai.hu" style="color:var(--peak-accent-deep);text-decoration:none">barnabas@peakai.hu</a>
+        </p>
+      </div>
+    </div>
+</article>
+  <div class="next-up">
+    <p class="post-meta">Következő cikk</p>
+    <a class="post-card" href="/blog/telefonos-ai-asszisztens-zaras-utan-hetvegen-gumiszerviz/">
+      <h2>Mit csináljon a telefonos AI-asszisztens zárás után és hétvégén egy gumiszervizben?</h2>
+      <p>Foglalás a következő munkanapra, visszahívási lista a pultnak, ünnepnapok és a kolléga készenlétének költsége modellszámítással.</p>
+      <span class="post-more">Elolvasom →</span>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="cta on-dark">
+      <h2>Nézzük meg élőben, az Ön cégére szabva.</h2>
+      <p>
+        Megmutatjuk, hogyan hangzana az asszisztens az Ön vállalkozásának nevében, és
+        közben látja, ahogy a lefoglalt időpont megjelenik a naptárban. 10 perc az egész,
+        döntés és szerződés nélkül.
+      </p>
+      <a class="btn" href="/#kapcsolat">Kérek egy demót</a>
+    </div>
+  </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo logo-foot" href="/" aria-label="Peak AI — Reach higher ground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img">
+            <g transform="translate(0,20)">
+              <polygon points="20,72 60,6 100,72" fill="#5DE8E2"/>
+              <polygon points="0,72 28,32 56,72" fill="#5DE8E2" opacity="0.55"/>
+              <polygon points="62,72 90,38 118,72" fill="#5DE8E2" opacity="0.75"/>
+              <rect x="0" y="72" width="120" height="2" fill="#5DE8E2" opacity="0.9"/>
+            </g>
+            <text x="170" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#F4F6FA">Peak</text>
+            <text x="354" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#5DE8E2"> AI</text>
+            <line x1="170" y1="115" x2="220" y2="115" stroke="#5DE8E2" stroke-width="2"/>
+            <text x="232" y="121" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="3" fill="#A8B1BD">REACH HIGHER GROUND</text>
+          </svg>
+        </a>
+        <p style="margin:20px 0 0;color:var(--peak-mist)">AI telefonos asszisztens<br>kis- és középvállalkozásoknak.</p>
+      </div>
+      <div>
+        <span class="foot-h">Kapcsolat</span>
+        <p style="margin:0">
+          <a href="mailto:barnabas@peakai.hu">barnabas@peakai.hu</a><br>
+          Magyarország
+        </p>
+      </div>
+      <div>
+        <span class="foot-h">Oldalak</span>
+        <p style="margin:0">
+          <a href="/#hogyan">Hogyan működik</a><br>
+          <a href="/#csomagok">Csomagok</a><br>
+          <a href="/blog/">Blog</a><br>
+          <a href="/#kapcsolat">Kapcsolat</a>
+        </p>
+      </div>
+    </div>
+    <p class="tiny">
+      © 2026 Peak AI ·
+      A bruttó árak 27% áfával számolva, tájékoztató jelleggel. ·
+      A mintaszámítások szemléltető modellek, nem konkrét vállalkozás mért adatai.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
