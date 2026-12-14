@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/consent.js" defer></script>
+<title>Honnan tudja a gumiszerviz, melyik csatornából és melyik partnercégtől jön a legtöbb foglalás? | Peak AI</title>
+<meta name="description" content="Miért nem elég a Google Cégprofil és az Analytics, hogyan kerül minden foglaláshoz a forrása, mit mutasson a forrásonkénti riport, és milyen döntéseket lehet hozni belőle. Modellszámítással, forrásokkal.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="canonical" href="https://peakai.hu/blog/foglalasi-csatornak-partnercegek-riport-gumiszerviz/">
+<meta property="og:title" content="Honnan tudja a gumiszerviz, melyik csatornából és melyik partnercégtől jön a legtöbb foglalás?">
+<meta property="og:description" content="Miért nem elég a Google Cégprofil és az Analytics, hogyan kerül minden foglaláshoz a forrása, mit mutasson a forrásonkénti riport, és milyen döntéseket lehet hozni belőle. Modellszámítással, forrásokkal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://peakai.hu/blog/foglalasi-csatornak-partnercegek-riport-gumiszerviz/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://peakai.hu/assets/og/blog.png">
+<meta property="og:site_name" content="Peak AI">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="author" content="Dr. Révész Barnabás">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpolygon points='20,72 60,6 100,72' fill='%235DE8E2'/%3E%3Cpolygon points='0,72 28,32 56,72' fill='%235DE8E2' opacity='.55'/%3E%3Cpolygon points='62,72 90,38 118,72' fill='%235DE8E2' opacity='.75'/%3E%3Crect x='0' y='72' width='120' height='2' fill='%235DE8E2' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Honnan tudja a gumiszerviz, melyik csatornából és melyik partnercégtől jön a legtöbb foglalás?",
+   "description": "Miért nem elég a Google Cégprofil és az Analytics, hogyan kerül minden foglaláshoz a forrása, mit mutasson a forrásonkénti riport, és milyen döntéseket lehet hozni belőle. Modellszámítással, forrásokkal.",
+   "inLanguage": "hu-HU",
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "image": "https://peakai.hu/assets/og/blog.png",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://peakai.hu/blog/foglalasi-csatornak-partnercegek-riport-gumiszerviz/"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Dr. Révész Barnabás",
+    "jobTitle": "alapító, Peak AI",
+    "email": "barnabas@peakai.hu"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Peak AI",
+    "url": "https://peakai.hu/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Peak AI",
+     "item": "https://peakai.hu/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://peakai.hu/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Foglalási csatornák és partnercégek riportja",
+     "item": "https://peakai.hu/blog/foglalasi-csatornak-partnercegek-riport-gumiszerviz/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Miért nem elég a Google Cégprofil teljesítményriportja?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mert a „Hívások” mutató a hívás gomb megnyomását számolja, nem a létrejött foglalást, és foglalást csak akkor mér, ha az egy Google-hoz kapcsolt foglalási szolgáltatón át megy. A pultnál, a partner rendszeréből vagy a felvett telefonhívásból született foglalást nem látja."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Elég a Google Analytics, ha UTM-paramétereket használok?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A weboldalas foglalásokhoz igen, hasznos: megmutatja, melyik linkről jött a látogató. A telefonos, a pultos és a partnercégektől érkező foglalásokat viszont nem látja, és a sütiket elutasító látogatókat sem számolja, ezért a teljes képhez a foglalási rendszerben kell rögzíteni a forrást."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Milyen csatornákat érdemes külön számolni?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Legalább a telefont, a weboldalt, a pultot, a flottás partnercégeket egyenként, és ha van, a telefonos AI-asszisztens foglalásait. Emellett a lakossági és flottás, valamint a szezonális bontást."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mit mutasson a havi forrásonkénti riport?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Csatornánként és partnerenként a foglalások számát, a megvalósult foglalások arányát, a meg nem jelenéseket és lemondásokat, a munkatípusokat és az időbeli eloszlást. A telefonnál azt is, hány hívásból nem lett foglalás."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mennyibe kerül ez a Peak AI-nál?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A forrásonkénti riport, a központi ügyféladatbázis és a flottás ügyfelek kezelése a PEAK Pro csomag része: 299 000 Ft + áfa havonta 2 forrásig, minden további forrás (telephely vagy partnercég) +59 000 Ft + áfa havonta. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és bármikor lemondható 30 napos felmondási idővel. A partnerek rendszerének bekötésére egyedi ajánlatot adunk, előre egyeztetett áron."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo logo-nav" href="/" aria-label="Peak AI">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img">
+        <g transform="translate(0,15)">
+          <polygon points="20,72 60,6 100,72" fill="#0B0E13"/>
+          <polygon points="0,72 28,32 56,72" fill="#0B0E13" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#0B0E13" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#0B0E13" opacity="0.9"/>
+        </g>
+        <text x="170" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#0B0E13">Peak</text>
+        <text x="354" y="80" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#1FAEA8"> AI</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="/#hogyan">Hogyan működik</a>
+      <a href="/#tudas">Mit tud</a>
+      <a href="/#csomagok">Csomagok</a>
+      <a href="/#kinek">Kinek</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/kalkulator/">Kalkulátor</a>
+    </div>
+    <a class="btn btn-sm" href="/#kapcsolat">Demót kérek</a>
+  </div>
+</nav>
+<article class="article">
+  <p class="breadcrumb"><a href="/">Peak AI</a> › <a href="/blog/">Blog</a> › Foglalási csatornák és partnercégek riportja</p>
+  <h1>Honnan tudja a gumiszerviz, melyik csatornából és melyik partnercégtől jön a legtöbb foglalás?</h1>
+  <p class="post-meta" style="margin:18px 0 30px">2026. december 14. · 8 perc olvasás</p>
+  <div class="answer">
+    <p class="post-meta">Rövid válasz</p>
+    <p>Abból, hogy <strong>minden foglaláshoz rögzül a forrása</strong> — telefon, weboldal, pult vagy listából választott flottás partner —, és havonta egy <strong>forrásonkénti riportban</strong> megnézi a foglalások számát, a meg nem jelenéseket és a munkatípusokat. A Google Cégprofil és a Google Analytics ehhez nem elég: a Cégprofil „Hívások” mutatója a hívás gomb megnyomását számolja, nem a létrejött foglalást, az Analytics pedig csak a weboldalas utat látja. Modellszámításunkban egy 330 foglalásos szezonhónap kézi csatorna-összesítése kb. 3,75 óra munka; a nagyobb nyereség az, hogy kiderül, melyik partnert érdemes bekötni, és melyik csatornán vész el a legtöbb időpont. A Peak AI-nál a forrásonkénti riport a PEAK Pro csomag része: 299 000 Ft + áfa havonta 2 forrásig.</p>
+  </div>
+
+  <h2>Miért nem elég a Google Cégprofil és az Analytics ahhoz, hogy tudja, honnan jön a foglalás?</h2>
+  <p>Mert mindkettő kattintást mér, nem foglalást: azt látja belőlük, hányan érdeklődtek, de azt nem, hányan kaptak időpontot és jöttek is el.</p>
+  <p>A Google Cégprofil teljesítményriportja a Google súgója szerint megmutatja a megtekintéseket, az útvonalkéréseket, a weboldal-kattintásokat és a hívásokat. A „Hívások” azonban azt számolja, hányszor nyomtak rá a hívás gombra — azt nem, hogy a hívást felvette-e valaki, és lett-e belőle időpont. Foglalást a Cégprofil csak akkor számol, ha a foglalás egy Google-hoz kapcsolt foglalási szolgáltatón keresztül megy. A riport ráadásul az organikus keresést és a Google Ads-ből jött interakciókat együtt mutatja.</p>
+  <p>A Google Analytics a weboldalra érkezőket méri, és UTM-paraméterekkel azt is meg tudja mondani, melyik linkről jöttek. Csakhogy a telefonon, a pultnál vagy a partner rendszeréből érkező foglalásokat egyáltalán nem látja, és a sütiket elutasító látogatókat sem számolja. Egy gumiszervizben a foglalások jelentős része nem a weboldalon születik, ezért az Analytics önmagában torz képet ad.</p>
+  <p>A megbízható szám tehát ott keletkezik, ahol a foglalás: a foglalási rendszerben. Ha ott minden foglalásnak van forrása, a riport magától összeáll.</p>
+
+  <h2>Milyen csatornákat érdemes külön számolni egy gumiszervizben?</h2>
+  <p>Legalább ötöt: telefon, weboldal, pult (személyesen vagy telefonon a pultosnál), flottás partnercégek egyenként, és — ha van — a telefonos AI-asszisztens.</p>
+  <ul>
+    <li><strong>Telefon.</strong> A szezonban jellemzően a legnagyobb csatorna, és a legnehezebben mérhető: a nem fogadott hívás nem hagy nyomot a foglalási naptárban.</li>
+    <li><strong>Weboldal.</strong> Itt érdemes azt is külön látni, hogy a Google Cégprofil foglalási linkjéről, hirdetésből vagy egy kalkulátorból érkezett-e a látogató — ezt az UTM-paraméteres linkek adják meg.</li>
+    <li><strong>Pult.</strong> A beálló vagy a pultost közvetlenül hívó ügyfél. Ha ez nincs külön jelölve, a pult munkaterhe láthatatlan marad.</li>
+    <li><strong>Flottás partnerek, egyenként.</strong> Nem elég annyi, hogy „flottás”: partnercégenként kell látni, mert a bekötési, árazási és kapacitásdöntések partnerenként születnek.</li>
+    <li><strong>Telefonos AI-asszisztens.</strong> Ha a nem fogadott hívásokat egy asszisztens veszi át, az általa foglalt időpontokat külön érdemes számolni — ebből látszik, mennyi foglalás veszett volna el nélküle.</li>
+  </ul>
+  <p>A lakossági és a flottás bontás mellett a <strong>szezonális bontás</strong> is kell: ugyanaz a csatornamegoszlás októberben és júliusban egészen mást jelent. A szezonális kapacitásmegosztásról <a href="/blog/szezonalis-gumicsere-flottas-es-lakossagi-ugyfelek-kapacitas/" style="color:var(--peak-accent-deep);text-decoration:none">külön cikkben</a> írtunk.</p>
+
+  <h2>Hogyan kerül minden foglaláshoz a forrás automatikusan?</h2>
+  <p>Úgy, hogy a forrást nem a pultos írja be utólag, hanem a foglalás útja határozza meg: a weboldal, a telefonos asszisztens és a bekötött partner magától jelöli magát, a pultnál pedig a flotta listából választható.</p>
+  <ul>
+    <li><strong>Weboldal:</strong> a foglalóűrlap elmenti, melyik oldalról és milyen UTM-paraméterrel érkezett a látogató. A Google szerint az <code>utm_source</code>, <code>utm_medium</code> és <code>utm_campaign</code> paramétert mindig érdemes megadni — például a Cégprofil weboldal-linkjén.</li>
+    <li><strong>Telefonos AI-asszisztens:</strong> amit az asszisztens foglal, az eleve „telefon — asszisztens” forrással kerül a naptárba, a hívásösszefoglalóval együtt.</li>
+    <li><strong>Bekötött partnercég:</strong> az API-n vagy e-mail-értesítőből érkező foglalás a partner nevével jön.</li>
+    <li><strong>Pult:</strong> a pultos a flottát legördülő listából választja, nem szabad szöveggel írja be. Hogy ez miért döntő, és milyen mezők kellenek még, azt <a href="/blog/pultos-rogzites-flottas-partnerceg-foglalas-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">a flottás foglalás pultos rögzítéséről szóló cikkünkben</a> írtuk le részletesen.</li>
+  </ul>
+  <p>Ha mindez ugyanabba az ütközésvédett naptárba fut, a forrás nem egy külön táblázatban él, hanem a foglalás része — és ugyanaz a foglalás nem szerepelhet kétszer, két különböző csatornán.</p>
+
+  <h2>Mit mutasson a havi forrásonkénti riport?</h2>
+  <p>Csatornánként és partnerenként öt számot: hány foglalás jött, ebből hány valósult meg, hány nem jelent meg vagy mondta le, milyen munkatípusok voltak, és hogyan oszlott el ez a hónapon belül.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Mutató</th><th>Mit árul el</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Foglalásszám forrásonként</b></td><td>Melyik csatorna hozza a forgalmat, és hogyan változik szezonban</td></tr>
+      <tr><td><b>Megvalósult foglalások aránya</b></td><td>Melyik csatornáról jönnek „komoly” ügyfelek</td></tr>
+      <tr><td><b>Meg nem jelenés és lemondás</b></td><td>Hol kell erősebb emlékeztető vagy szigorúbb foglalási szabály</td></tr>
+      <tr><td><b>Munkatípusok</b></td><td>Melyik csatornáról jön szerelés, javítás, gumihotel vagy flottás munka</td></tr>
+      <tr><td><b>Időbeli eloszlás</b></td><td>Melyik napszakban és héten terhelt a telefon és a pult</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A telefonos csatornánál egy hatodik szám is kell: a <strong>hívások, amelyekből nem lett foglalás</strong>. Ezt a foglalási naptár nem látja, a telefonos asszisztens hívásösszefoglalója és visszahívási listája viszont igen. A meg nem jelenések csökkentéséről <a href="/blog/meg-nem-jelenesek-csokkentese-gumiszerviz/" style="color:var(--peak-accent-deep);text-decoration:none">ebben a cikkben</a> írtunk.</p>
+
+  <h2>Milyen döntéseket lehet hozni a riportból?</h2>
+  <p>Négy tipikus döntést: melyik partnert érdemes automatikusan bekötni, hova kell telefonos segítség, melyik csatornán kell szigorítani a meg nem jelenések miatt, és hova érdemes marketingpénzt tenni.</p>
+  <p class="note"><strong>Modellszámítás — egy szezonhónap csatornamegoszlása (szemléltető számok).</strong> Feltevések: 330 foglalás egy szezonhónapban; telefon 140, weboldal 100, pult 40, „A” flottás partner 32, „B” flottás partner 18. Az „A” partner 32 foglalásából 26 telefonon vagy a pultnál jön, 6 e-mail-értesítőből; egy pultos rögzítés 4 perc (feltevés), így ez 26 × 4 = 104 perc, kb. 1,7 óra havonta. A weboldalas foglalások 7%-a (7 időpont), a telefonosak 3%-a (4 időpont) nem jelenik meg (szemléltető feltevés). Egy elmaradt lakossági gumicsere a JóSzaki 2026-os átlagárával 16 000 Ft, így a weboldalas meg nem jelenés havonta legfeljebb 7 × 16 000 = 112 000 Ft bevételt veszélyeztet, ha az időpontot nem sikerül újra kiadni.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Amit a riport mutat</th><th>Amit érdemes eldönteni</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Egy partner havi foglalásainak nagy része telefonon jön, és abroncsot is küld</td><td>Az e-mail-értesítők automatikus feldolgozása vagy API-bekötés megfontolása</td></tr>
+      <tr><td>Egy partnertől havonta néhány foglalás jön</td><td>Elég a pultos rögzítés listából, bekötés nem kell</td></tr>
+      <tr><td>Sok hívás, kevés telefonos foglalás</td><td>A nem fogadott hívások átvétele (pl. telefonos AI-asszisztenssel)</td></tr>
+      <tr><td>A weboldalas foglalásoknál magas a meg nem jelenés</td><td>Emlékeztető, egyszerű lemondási link, szükség esetén szigorúbb szabály</td></tr>
+      <tr><td>A Cégprofil-linkről sok foglalás jön, a hirdetésből kevés</td><td>A hirdetési keret átcsoportosítása vagy a hirdetés felülvizsgálata</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A példában az „A” partner bekötése önmagában havi 1,7 óra pultos munkát váltana ki — ez kevés ahhoz, hogy egyedül indokolja. Ha viszont a partner abroncsot is küld, jóváhagyási számot kér, és a hibás rögzítések miatt rendszeresen javítani kell a számlát, a mérleg megfordulhat. Hogy egy ilyen bekötés milyen feladatokból áll, <a href="/blog/egyedi-fejlesztes-gumiszerviz-flottas-integracio-ara-2026/" style="color:var(--peak-accent-deep);text-decoration:none">az egyedi fejlesztés költségéről szóló cikkünkben</a> írtuk le. A telefonos csatornánál pedig az a kérdés, megéri-e a nem fogadott hívásokat átvetetni: ennek havi költségét <a href="/blog/ai-telefonos-recepcios-mennyibe-kerul/" style="color:var(--peak-accent-deep);text-decoration:none">az AI telefonos recepciós költségéről szóló cikkünk</a> veti össze, az alkalmazottal való összehasonlítást pedig <a href="/blog/ai-recepcios-vs-alkalmazott-recepcios-koltsege-2026/" style="color:var(--peak-accent-deep);text-decoration:none">az AI és az alkalmazott recepciós költségét összehasonlító cikkünk</a>.</p>
+
+  <h2>Mennyi munkát spórol, és mennyibe kerül?</h2>
+  <p>Modellszámításunkban szezonhónapban kb. 3,75 óra kézi összesítést, ami minimálbéres munkáltatói költséggel kb. 7 900 Ft — a valódi érték a jobb döntés, nem ez az összeg.</p>
+  <p class="note"><strong>Modellszámítás — kézi csatorna-összesítés egy szezonhónapban.</strong> Feltevések: 330 foglalás egy szezonhónapban; ha a forrás nincs a foglalásban, a hónap végén foglalásonként fél perc visszakeresni, honnan jött (füzet, e-mail, partnerportál, naptár), ez 165 perc; a táblázat összeállítása és ellenőrzése további 60 perc (szemléltető feltevés). Összesen 225 perc, azaz <strong>3,75 óra</strong>. A 2026-os minimálbér munkáltatói költsége 364 764 Ft havonta, 174 munkaórával ez kb. 2 096 Ft óránként; 3,75 × 2 096 ≈ <strong>7 860 Ft havonta</strong>.</p>
+  <p>A forintösszeg kicsi. Ami számít: kézi összesítésnél a riport többnyire el sem készül, és a döntések — melyik partnert kössük be, kell-e telefonos segítség, hova menjen a hirdetési pénz — megérzésből születnek.</p>
+  <p>Ezt építjük, és egy magyar gumiszerviznél élesben működik: a weboldalon, a pultnál listából választott flottával, a telefonos asszisztensen és a partnerektől automatikusan érkező foglalások ugyanabba az ütközésvédett naptárba futnak, mindegyik a saját forrásával.</p>
+  <p>A Peak AI nyilvános árlistája szerint a PEAK Booking (59 000 Ft + áfa havonta) alap riportokat ad, a <strong>forrásonkénti riport</strong>, a központi ügyféladatbázis és a flottás ügyfelek kezelése pedig a <strong>PEAK Pro</strong> csomag része: <strong>299 000 Ft + áfa havonta 2 forrásig</strong> (telephely vagy partnercég), 800 perc telefonos hangkerettel; minden további forrás +59 000 Ft + áfa havonta (+400 perc), a kereten felül 120 Ft + áfa percenként. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és a szolgáltatás bármikor lemondható, 30 napos felmondási idővel. Az egyes partnerek rendszerének bekötésére a feladat megismerése után egyedi ajánlatot adunk, előre egyeztetett áron.</p>
+
+  <h2>Hogyan kezdjen hozzá?</h2>
+  <p>Egy hét kézi méréssel: mielőtt bármilyen rendszert választ, jelölje minden foglalásnál, honnan jött.</p>
+  <ol>
+    <li><strong>Csatornalista.</strong> Írja le a csatornákat és a flottás partnereket hivatalos néven — ez lesz később a legördülő lista.</li>
+    <li><strong>Egy szezonhét strigulázása.</strong> Minden foglalás mellé egy betű: T (telefon), W (weboldal), P (pult), és a partner neve.</li>
+    <li><strong>UTM a linkeken.</strong> A Cégprofil weboldal-linkjét és a hirdetések linkjeit lássa el UTM-paraméterrel.</li>
+    <li><strong>Döntés.</strong> Ahol a mérés nagy forgalmat vagy sok elveszett hívást mutat, ott érdemes automatizálni.</li>
+  </ol>
+  <p>Hogy a weboldalról hogyan jöhet több foglalás, arról <a href="/blog/gumiszerviz-weboldal-tobb-foglalas/" style="color:var(--peak-accent-deep);text-decoration:none">a foglalást hozó gumiszerviz-weboldalról szóló cikkünkben</a> írtunk.</p>
+
+  <h2>Gyakori kérdések</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Miért nem elég a Google Cégprofil teljesítményriportja?</h3>
+      <p>Mert a „Hívások” mutató a hívás gomb megnyomását számolja, nem a létrejött foglalást, és foglalást csak akkor mér, ha az egy Google-hoz kapcsolt foglalási szolgáltatón át megy. A pultnál, a partner rendszeréből vagy a felvett telefonhívásból született foglalást nem látja.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Elég a Google Analytics, ha UTM-paramétereket használok?</h3>
+      <p>A weboldalas foglalásokhoz igen, hasznos: megmutatja, melyik linkről jött a látogató. A telefonos, a pultos és a partnercégektől érkező foglalásokat viszont nem látja, és a sütiket elutasító látogatókat sem számolja, ezért a teljes képhez a foglalási rendszerben kell rögzíteni a forrást.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Milyen csatornákat érdemes külön számolni?</h3>
+      <p>Legalább a telefont, a weboldalt, a pultot, a flottás partnercégeket egyenként, és ha van, a telefonos AI-asszisztens foglalásait. Emellett a lakossági és flottás, valamint a szezonális bontást.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mit mutasson a havi forrásonkénti riport?</h3>
+      <p>Csatornánként és partnerenként a foglalások számát, a megvalósult foglalások arányát, a meg nem jelenéseket és lemondásokat, a munkatípusokat és az időbeli eloszlást. A telefonnál azt is, hány hívásból nem lett foglalás.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Mennyibe kerül ez a Peak AI-nál?</h3>
+      <p>A forrásonkénti riport, a központi ügyféladatbázis és a flottás ügyfelek kezelése a PEAK Pro csomag része: 299 000 Ft + áfa havonta 2 forrásig, minden további forrás (telephely vagy partnercég) +59 000 Ft + áfa havonta. Bevezetési díj nincs, 14 napos díjmentes próbaüzem van, és bármikor lemondható 30 napos felmondási idővel. A partnerek rendszerének bekötésére egyedi ajánlatot adunk, előre egyeztetett áron.</p>
+    </div>
+  </div>
+  <h2>Források</h2>
+  <ul class="note" style="padding-left:20px">
+    <li>Google Cégprofil súgó: <a href="https://support.google.com/business/answer/9918094" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Understand your Business Profile performance &amp; insights</a> — a „Hívások” a hívás gomb megnyomásait számolja; foglalás csak foglalási szolgáltatón át; organikus és Ads-interakciók együtt.</li>
+    <li>Google Analytics súgó: <a href="https://support.google.com/analytics/answer/10917952" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">URL builders: Collect campaign data with custom URLs</a> — az utm_source, utm_medium és utm_campaign paramétert mindig érdemes megadni.</li>
+    <li>JóSzaki: <a href="https://joszaki.hu/arak/gumicsere" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">Gumicsere árak 2026</a> — komplett garnitúra csere (személyautó, 4 db) 14 000–18 000 Ft, átlag 16 000 Ft.</li>
+    <li>Forvis Mazars: <a href="https://www.forvismazars.com/hu/hu/hirek/tudastar/minimalber-2026-brutto-es-netto-oesszegek" rel="nofollow noopener" target="_blank" style="color:var(--peak-accent-deep);text-decoration:none">A minimálbér és garantált bérminimum változása 2026-ban</a> — 322 800 Ft bruttó minimálbér, 13% szocho (munkáltatói költség: 364 764 Ft/hó).</li>
+    <li>Peak AI árlista: <a href="/#csomagok" style="color:var(--peak-accent-deep);text-decoration:none">Csomagok</a> (2026. decemberi állapot).</li>
+  </ul>
+
+    <div class="author">
+      <div class="author-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Peak AI">
+          <polygon points="20,72 60,6 100,72" fill="#1FAEA8"/>
+          <polygon points="0,72 28,32 56,72" fill="#1FAEA8" opacity="0.55"/>
+          <polygon points="62,72 90,38 118,72" fill="#1FAEA8" opacity="0.75"/>
+          <rect x="0" y="72" width="120" height="2" fill="#1FAEA8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div>
+        <h4>Dr. Révész Barnabás</h4>
+        <p>
+          A Peak AI alapítója és ügyvezetője. Magyar nyelvű AI telefonos asszisztenseket,
+          foglalórendszereket és egyedi fejlesztéseket épít kis- és középvállalkozásoknak.
+          <a href="mailto:barnabas@peakai.hu" style="color:var(--peak-accent-deep);text-decoration:none">barnabas@peakai.hu</a>
+        </p>
+      </div>
+    </div>
+</article>
+  <div class="next-up">
+    <p class="post-meta">Következő cikk</p>
+    <a class="post-card" href="/blog/pultos-rogzites-flottas-partnerceg-foglalas-gumiszerviz/">
+      <h2>Hogyan rögzítse a pult a flottás partnercég foglalását, ha telefonon vagy személyesen jön?</h2>
+      <p>Milyen mezők kellenek egy flottás foglalásnál, miért listából válassza a pult a flottát, hogyan ellenőrizze a rendszámot, és mit lát a forrásonkénti riport.</p>
+      <span class="post-more">Elolvasom →</span>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="cta on-dark">
+      <h2>Nézzük meg élőben, az Ön cégére szabva.</h2>
+      <p>
+        Megmutatjuk, hogyan hangzana az asszisztens az Ön vállalkozásának nevében, és
+        közben látja, ahogy a lefoglalt időpont megjelenik a naptárban. 10 perc az egész,
+        döntés és szerződés nélkül.
+      </p>
+      <a class="btn" href="/#kapcsolat">Kérek egy demót</a>
+    </div>
+  </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo logo-foot" href="/" aria-label="Peak AI — Reach higher ground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img">
+            <g transform="translate(0,20)">
+              <polygon points="20,72 60,6 100,72" fill="#5DE8E2"/>
+              <polygon points="0,72 28,32 56,72" fill="#5DE8E2" opacity="0.55"/>
+              <polygon points="62,72 90,38 118,72" fill="#5DE8E2" opacity="0.75"/>
+              <rect x="0" y="72" width="120" height="2" fill="#5DE8E2" opacity="0.9"/>
+            </g>
+            <text x="170" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#F4F6FA">Peak</text>
+            <text x="354" y="85" font-family="Space Grotesk, system-ui, sans-serif" font-weight="300" font-style="italic" font-size="72" letter-spacing="-2" fill="#5DE8E2"> AI</text>
+            <line x1="170" y1="115" x2="220" y2="115" stroke="#5DE8E2" stroke-width="2"/>
+            <text x="232" y="121" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="3" fill="#A8B1BD">REACH HIGHER GROUND</text>
+          </svg>
+        </a>
+        <p style="margin:20px 0 0;color:var(--peak-mist)">AI telefonos asszisztens<br>kis- és középvállalkozásoknak.</p>
+      </div>
+      <div>
+        <span class="foot-h">Kapcsolat</span>
+        <p style="margin:0">
+          <a href="mailto:barnabas@peakai.hu">barnabas@peakai.hu</a><br>
+          Magyarország
+        </p>
+      </div>
+      <div>
+        <span class="foot-h">Oldalak</span>
+        <p style="margin:0">
+          <a href="/#hogyan">Hogyan működik</a><br>
+          <a href="/#csomagok">Csomagok</a><br>
+          <a href="/blog/">Blog</a><br>
+          <a href="/#kapcsolat">Kapcsolat</a>
+        </p>
+      </div>
+    </div>
+    <p class="tiny">
+      © 2026 Peak AI ·
+      A bruttó árak 27% áfával számolva, tájékoztató jelleggel. ·
+      A mintaszámítások szemléltető modellek, nem konkrét vállalkozás mért adatai.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
