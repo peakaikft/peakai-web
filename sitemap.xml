@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://peakai.hu/blog/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -236,7 +236,13 @@
   </url>
   <url>
     <loc>https://peakai.hu/blog/gumiszerviz-januar-februar-felkeszules-tavaszi-szezonra/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://peakai.hu/blog/atallas-fuzetrol-excelrol-online-foglalorendszerre-gumiszerviz/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
